@@ -1,0 +1,14 @@
+{
+  "name": "choom-deckbuilder",
+  "version": "1.6.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check dist/app.js && node --check dist/core.js && node --test tests/*.test.mjs",
+    "build": "node scripts/package-standalone.mjs",
+    "test:browser": "node tests/browser-smoke.mjs",
+    "test:collections-browser": "node tests/collections-browser.mjs"
+  }
+}

@@ -1,0 +1,138 @@
+CHOOM DECK LAB - USER GUIDE
+For Choom-Deck-Lab-Fixed.html, version 1.2
+
+GET STARTED
+Open the HTML file in Chrome or Edge. No installation, account, internet
+connection, or supporting files are needed. All card data and artwork are
+included. The three tabs are Deck builder, My collections, and Saved decks.
+
+1. ADD SEPARATE COLLECTIONS
+- Your previous single collection becomes My collection automatically. Existing
+  decks stay intact. Keep the updated HTML at the same filename and location,
+  or use Backup/Restore to move your saved data.
+- EDIT COLLECTION selects whose quantities you are changing. Owned - / + and
+  typed quantities change only this collection, even when the deck uses several.
+- + New collection lets you name another collection and import its card list.
+  Cancel the import to leave the new collection empty for manual entry.
+- Import collection also offers + New separate collection in its destination
+  dropdown. Give each collection a clear name, such as Mine or Alex.
+- Rename changes the current collection's name. Delete removes its inventory,
+  keeps deck card lists, and recalculates sources. The last collection stays.
+- On any card, use the Owned - / + buttons or type your owned quantity.
+- For a larger collection, click Import collection. Paste a list or upload a
+  .txt or .dek file using one quantity and full card name per line:
+
+  2 Bonnie and Clyde
+  3 Carnage at the Colosseum
+  2 Detonate
+  2 Industrial Assembly
+  3 Memory Relapse
+  1 Over the Edge
+
+- Review the matched cards before importing. Duplicate lines are combined;
+  unknown or ambiguous names must be corrected before you can import.
+- Choose Add to existing quantities or Replace only this collection. Neither
+  option changes other collections.
+- Preview example opens a sample list for review; it only changes your
+  collection after you click Import.
+- Owned quantities combine all printings of the same card.
+- Each card shows quantities by collection. Click it for the complete breakdown.
+- In the builder, cards unavailable in checked deck sources appear grey. The
+  AVAILABLE badge sums those sources; Owned controls edit the selected collection.
+- My collections browses the selected collection on its own, with more room to
+  edit quantities. Choose a different collection in EDIT COLLECTION to switch.
+
+2. FIND AND INSPECT CARDS
+- Search names, rules, tags, or card numbers. Press / to focus the search box.
+- Switch between All cards, Owned, and Unowned. In the builder these filters
+  use the combined inventory of checked deck sources.
+- From collection narrows the catalog to cards held by one checked source.
+- Filter by color (select more than one), card type, rarity, cost range, RAM
+  range, tag, keyword, or set/printing.
+- Additional filters show Sellable cards, cards Within Legend RAM, or cards
+  In current deck. RAM compatibility uses your selected Legends.
+- Sort by name, cost, RAM, power, quantity owned, color, or card type.
+- Use the grid/list icons to change the display. Load more cards reveals
+  additional results. Reset clears search, card filters, and sorting; it keeps deck sources checked.
+- Click a card's image or name to see full-color artwork, rules, stats, tags,
+  artist, and printing information. Close the window with X or Escape.
+
+3. BUILD A DECK
+- Click + New in the deck panel and give the deck a name.
+- Under Deck sources, check one or several collections to use their combined
+  inventory. Each deck remembers its own choices. Uncheck a source to exclude
+  its cards from availability; cards already in the deck are kept.
+- Checked sources supply copies from top to bottom. Use the up-arrow to change
+  their priority. Changing which sources are checked resets manual assignments.
+- Click an empty Legend slot or Choose your Legends to browse Legends.
+- Click + Deck on a card to add it. You can plan with cards you do not own.
+- Use the deck's - / + controls to change quantities. Use X on a Legend to
+  remove it. Adding a card to a deck does not change your owned quantity.
+- The panel shows draw-card count, Legend count, RAM supplied by each color,
+  cards grouped by type, cost curve, average cost, and sellable-card totals.
+- Open the deck checks to see issues. This version checks for exactly three
+  Legends, 40-50 other cards, one copy of each full-name Legend, up to three
+  copies of other cards, color RAM requirements, and known legality flags.
+- Missing copies are tracked separately. View list shows the extra copies
+  you need and lets you download a shopping/trade list.
+
+4. SEE AND CHOOSE WHICH COLLECTION SUPPLIES A DECK
+- Every deck entry shows where its copies come from, including Legends. For
+  example, three copies can be split as Mine x1 and Alex x2.
+- Click the source labels under a card, or open Sources & copies and click
+  Assign. Enter the exact number to use from each checked collection and Save.
+- Use auto returns that card to automatic allocation. Changing its deck
+  quantity also returns that card to auto. Auto assign all resets every card.
+- In Sources & copies, Show deck cards from filters the final deck by owner,
+  missing copies, or unassigned copies. The view includes Legends and draw cards.
+- With an owner selected, Download collection list exports only the copies
+  that owner supplies. With all owners selected, Download source report gives
+  separate sections for each collection, missing copies, and unassigned copies.
+- Missing means the selected collections do not have enough copies. Unassigned
+  means copies are available but your manual assignment has not filled them.
+- Decks are independent plans: stock is not reserved across different decks.
+
+5. MANAGE SAVED DECKS
+- Changes save automatically. Switch decks using the deck-name dropdown.
+- Use the pencil beside the name to rename a deck; Enter saves the name.
+- Duplicate makes a separate copy you can edit.
+- The Saved decks tab lets you review, open, duplicate, and delete decks.
+  Deleting a deck does not remove cards from your collection.
+
+6. IMPORT, EXPORT, AND SHARE LISTS
+- Import in the deck panel loads a pasted list or text file into the current
+  deck. It replaces that deck's cards, so duplicate the deck first to keep it.
+- Export in the deck panel exports the current deck. Export collection
+  exports only the collection selected in EDIT COLLECTION. Both offer Copy list and Download .txt.
+- Lists use the same quantity-and-name format as the example above.
+- A friend can import an exported deck without changing their collection.
+
+7. SAVE AND RESTORE YOUR WORK
+- Your collection and decks save in your browser on this device. The HTML
+  itself is not rewritten. Use the same browser and keep the file in the
+  same location; moving it or changing browsers may show an empty workspace.
+- Backup downloads a JSON file containing all named collections, saved decks,
+  deck source choices, and copy assignments. Older single-collection backups
+  can also be restored. Keep regular backups, especially before clearing browser data.
+- Restore loads that JSON file and previews its contents. Confirming Restore
+  replaces all current collections and decks. Back up current work first if
+  you want to keep it. Text exports and JSON backups serve different purposes.
+- There is no automatic sync between browsers, computers, or friends.
+
+8. USE ON A SMALL SCREEN
+- Filters opens or closes the filter controls.
+- View deck opens the deck panel; Back to cards returns to the catalog.
+  Escape also closes the deck panel.
+
+9. GIVE IT TO A FRIEND
+Send the HTML file and this instruction file. Nothing else is required.
+Your friend starts with their own collection and decks. Sending the HTML
+does not send your saved work; use text exports or a JSON backup for that.
+
+CARD DATABASE AND CREDITS
+This version includes 152 unique cards, artwork, and 862 printing records.
+Card database & credits explains the sources and the catalog snapshot.
+The bundled catalog does not update automatically. Deck checks use that
+snapshot and do not cover every future tournament restriction. Source links
+can be opened online. This is an unofficial personal fan tool; card names,
+artwork, and trademarks belong to their respective owners.

@@ -446,20 +446,188 @@ th { color: var(--muted); font: 10px var(--mono); }
 
 .card-grid:not(.list-mode) .card { display:flex;flex-direction:column; }
 .card-grid:not(.list-mode) .card-controls { margin-top:auto; }
+.build-plan-grid { display:grid;grid-template-columns:minmax(260px,320px) minmax(0,1fr);gap:20px;align-items:start; }
+.build-plan-controls { display:grid;gap:14px; }
+.plan-control-card,.build-plan-report { min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:17px; }
+.plan-section-heading,.plan-report-heading { display:flex;align-items:center;justify-content:space-between;gap:12px; }
+.plan-section-heading h2,.plan-report-heading h2 { margin:4px 0 0;font-size:18px; }
+.plan-help { margin:9px 0 13px;color:var(--muted);font-size:11px;line-height:1.6; }
+.plan-choice-list { display:grid;gap:6px;max-height:360px;overflow:auto;scrollbar-width:thin; }
+.plan-choice,.plan-collection-choice { display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;padding:8px;border:1px solid var(--line);border-radius:5px;background:#111722; }
+.plan-choice label,.plan-collection-choice { cursor:pointer; }
+.plan-choice label,.plan-collection-choice { display:flex;align-items:center;gap:8px;min-width:0; }
+.plan-choice label>span,.plan-collection-choice>span { display:grid;gap:3px;min-width:0; }
+.plan-choice strong,.plan-collection-choice strong { overflow-wrap:anywhere;font-size:12px; }
+.plan-choice small,.plan-collection-choice small { color:var(--muted);font-size:10px; }
+.plan-choice .text-button { flex-shrink:0; }
+.plan-summary-cards { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:20px; }
+.plan-summary-cards>div { display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:6px;background:#111a28; }
+.plan-summary-cards small { color:var(--muted);font:9px var(--mono); }
+.plan-summary-cards strong { font-size:21px; }
+.plan-summary-cards .shortage-summary { border-color:#76533d;background:#241c19; }
+.plan-report-heading { margin-bottom:12px; }
+.plan-report-heading .button { flex-shrink:0;text-align:center; }
+.plan-list-fallback { margin:8px 0 16px;color:var(--muted);font-size:11px; }
+.plan-list-fallback summary { cursor:pointer; }
+.plan-list-fallback textarea { display:block;width:100%;margin-top:8px;font:11px/1.6 var(--mono); }
+.plan-card-list { max-height:68vh;overflow:auto;scrollbar-width:thin; }
+.plan-card-row { display:grid;grid-template-columns:minmax(145px,1fr) minmax(160px,1.1fr) minmax(105px,.6fr);gap:12px;align-items:center;padding:12px 5px;border-bottom:1px solid var(--line); }
+.plan-card-row.has-shortage { background:linear-gradient(90deg,#ffcc8010,transparent); }
+.plan-card-name,.plan-card-total { display:grid;align-content:start;gap:5px;min-width:0; }
+.plan-card-name strong { overflow-wrap:anywhere;font-size:12px; }
+.plan-card-name small,.plan-card-total span,.plan-card-total small { color:var(--muted);font-size:10px;line-height:1.5; }
+.plan-card-name small span { display:inline-block;margin:3px 3px 0 0;color:#aebbd0; }
+.plan-card-name small b { color:var(--text); }
+.plan-card-stock { display:flex;flex-wrap:wrap;align-content:start;gap:5px; }
+.plan-stock-pill { display:grid;gap:2px;max-width:100%;padding:5px 7px;border:1px solid #3b5368;border-radius:4px;background:#1c2c3b;color:#b9daf0;font-size:10px;overflow-wrap:anywhere; }
+.plan-stock-pill em { color:var(--yellow);font-size:9px;font-style:normal; }
+.plan-missing { color:#efad8f;font-size:11px; }
+.plan-covered { color:#8bd2a5;font-size:11px; }
+.plan-empty { padding:32px 18px;text-align:center;color:var(--muted);font-size:12px;line-height:1.7; }
+@media(max-width:980px) { .build-plan-grid { grid-template-columns:minmax(0,1fr); } .build-plan-controls { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:720px) { .build-plan-controls { grid-template-columns:1fr; } .plan-summary-cards { grid-template-columns:repeat(2,minmax(0,1fr)); } .plan-report-heading { align-items:flex-start;flex-direction:column; } .plan-report-heading .button { width:100%; } .plan-card-list { max-height:none; } .plan-card-row { grid-template-columns:1fr;gap:8px; } .plan-card-total { display:flex;align-items:center;flex-wrap:wrap;gap:8px; } .nav { overflow-x:auto;scrollbar-width:none; } .nav>button { flex-shrink:0; } }
+.plan-sharing { padding:11px 12px; border:1px solid var(--line); border-radius:6px; background:#101721; font-size:12px; line-height:1.45; }
+.plan-sharing label { display:flex; align-items:center; gap:8px; font-weight:700; cursor:pointer; color:var(--text); }
+.plan-sharing input { flex:none; margin:0; width:15px; height:15px; cursor:pointer; }
+.plan-sharing small { display:block; margin:4px 0 0 23px; color:#b8c5d7; font-size:11px; }
+.plan-sharing:has(input:checked) { border-color:#356759; background:#102522; }
+.plan-control-card .plan-sharing { margin:12px 0; }
+.plan-card-name .plan-shared-count,.plan-summary-cards .plan-shared-count { color:var(--green); font-style:normal; }
+.plan-card-name .plan-shared-count { margin-left:6px; }
+.eor-status { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.eor-status .plan-sharing { flex:0 0 min(42%,375px); }
+@media(max-width:800px) { .eor-status { display:grid; } }
+/* Chicago regional */
+.plan-sideboard-option { display:flex; align-items:center; gap:7px; padding:10px 0; margin-bottom:10px; border-block:1px solid var(--line); font-size:12px; cursor:pointer; }
+.plan-sideboard-option input { margin:0; flex-shrink:0; }
+.nav { overflow-x:auto; scrollbar-width:thin; }
+.nav>button,.nav>a { flex:none; white-space:nowrap; }
+#regional { max-width:1320px; margin:0 auto; font-variant-numeric:tabular-nums; }
+.eor-head,.eor-actions,.eor-toolbar,.eor-filters,.eor-back,.eor-performer,.eor-share,.eor-code,.eor-portraits,.eor-feature,.eor-band { display:flex; align-items:center; }
+.eor-head,.eor-toolbar,.eor-back { justify-content:space-between; gap:15px; flex-wrap:wrap; }
+.eor-head { margin-bottom:20px; }
+.eor-head p:not(.eyebrow),.eor-feature p { font-size:13px; color:#b2bfd2; }
+.eor-head h1 { display:flex; gap:9px; align-items:center; flex-wrap:wrap; }
+.eor-head .eyebrow,.eor-feature .eyebrow { line-height:1.65; }
+.eor-actions,.eor-filters { gap:8px; flex-wrap:wrap; }
+.eor-feature { position:relative; isolation:isolate; overflow:hidden; border:1px solid #465061; border-left:3px solid var(--yellow); background:#161e2a; border-radius:7px; padding:18px 22px; }
+.eor-feature a { font-size:24px; font-weight:700; letter-spacing:-.5px; display:inline-block; margin:3px 0; }
+.eor-feature a span,.eor-back>a:first-child,.eor-return { color:var(--yellow); }
+.eor-feature a:hover,.eor-back a:hover,.eor-return:hover,.eor-source:hover { text-decoration:underline; }
+.eor-band { z-index:-1; position:absolute; inset:0 -2% 0 auto; width:65%; transform:skewX(-13deg); mask-image:linear-gradient(90deg,transparent,#000 35%); }
+.eor-band img { width:33.333%; height:100%; object-fit:cover; object-position:50% 27%; border-left:3px solid #161e2a; filter:brightness(.84); }
+.eor-toolbar { margin:20px 0 12px; }
+.eor-filters button { display:flex; gap:6px; align-items:center; border-radius:5px; padding:7px 12px; border:1px solid var(--line); font-size:12px; font-weight:600; color:#b5c3d6; }
+.eor-filters button[aria-pressed=true],.eor-filters button:hover { background:var(--raised); border-color:#69768a; color:white; }
+.eor-filters i { width:9px; height:9px; border-radius:2px; }
+.eor-count,.eor-results small,.eor-source { font-size:12px; color:var(--muted); }
+.eor-results { border:1px solid #344155; background:var(--panel); border-radius:8px; overflow:hidden; }
+.eor-results table { font-size:14px; }
+.eor-results th { background:#202937; padding:0; color:#c9d4e3; }
+.eor-results th button { width:100%; text-align:inherit; padding:13px 18px; text-transform:uppercase; letter-spacing:.65px; font:600 11px var(--mono); white-space:nowrap; }
+.eor-results th button:hover,.eor-results th:not([aria-sort=none]) button { color:var(--yellow); }
+.eor-results th:nth-child(n+2):nth-child(-n+4),.eor-num { text-align:right; font-variant-numeric:tabular-nums; }
+.eor-results th:nth-child(1) { width:13%; }
+.eor-results th:nth-child(2) { width:10%; }
+.eor-results th:nth-child(3) { width:21%; }
+.eor-results th:nth-child(4) { width:16%; }
+.eor-results td { padding:10px 18px; }
+.eor-results td:last-child { padding:0; }
+.eor-results tr:last-child td { border-bottom:0; }
+.eor-results tbody tr:hover,.eor-results tr:focus-within { background:#1b2533; }
+.eor-results small { display:block; font-size:11px; line-height:1.5; }
+.eor-code { gap:3px; width:max-content; }
+.eor-code b { display:grid; place-items:center; background:color-mix(in srgb,var(--ink) 16%,#0d111a); border:1px solid color-mix(in srgb,var(--ink) 58%,#0d111a); color:var(--ink); font:700 14px var(--mono); width:26px; height:28px; border-radius:3px; letter-spacing:0; }
+.eor-share { gap:12px; justify-content:flex-end; white-space:nowrap; }
+.eor-bar { flex:1; max-width:145px; border-radius:2px; background:#303b4c; height:5px; }
+.eor-bar i { display:block; height:100%; min-width:1px; background:var(--blue); border-radius:2px; }
+.eor-up,.eor-added { color:var(--green); }
+.eor-performer { gap:14px; padding:9px 18px; min-height:64px; }
+.eor-performer:hover .eor-pilot,.eor-performer:hover .eor-arrow { color:var(--yellow); }
+.eor-portraits { flex:none; padding-left:5px; }
+.eor-portraits img { width:36px; height:40px; object-fit:cover; object-position:50% 25%; margin-left:-5px; border:2px solid #111823; border-radius:5px; }
+.eor-pilot { min-width:0; overflow-wrap:anywhere; line-height:1.45; }
+.eor-pilot b { font-size:13px; }
+.eor-pilot .eor-rank { color:var(--yellow); margin-right:4px; font:600 12px var(--mono); }
+.eor-pilot small { margin-top:2px; }
+.eor-arrow { color:#9baec8; font-size:18px; margin-left:auto; }
+.eor-added { font-size:10px; margin-left:5px; white-space:nowrap; }
+.eor-notes { font-size:12px; line-height:1.7; color:var(--muted); margin:18px 0 0; }
+.eor-notes p { margin:5px 0; }
+.eor-notes b,.eor-status b { color:var(--text); }
+.eor-source { color:#a5c7f3; }
+.eor-back { margin:0 0 20px; }
+.eor-back,.eor-return { font-size:13px; font-weight:600; }
+.eor-status { background:#182331; color:#adbdd1; border:1px solid #34445a; border-left:3px solid var(--green); font-size:13px; line-height:1.7; padding:12px 16px; border-radius:6px; }
+.eor-zone { margin:24px 0; }
+.eor-zone h2 { display:flex; align-items:center; gap:8px; font-size:17px; margin-bottom:10px; }
+.eor-zone h2 span { font:12px var(--mono); color:var(--yellow); }
+.eor-zone h2::after { content:''; flex:1; height:1px; background:var(--line); margin-left:6px; }
+.eor-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(135px,1fr)); gap:16px 12px; }
+.eor-tile { display:flex; min-width:0; flex-direction:column; position:relative; padding:0; text-align:left; font-size:12px; cursor:zoom-in; }
+.eor-tile img { display:block; width:100%; height:auto; aspect-ratio:536/750; object-fit:contain; border-radius:5px; background:#171e29; }
+.eor-tile b { position:absolute; right:4px; top:5px; font:700 14px var(--mono); color:#14171d; background:var(--yellow); border:1px solid #171d26; border-radius:4px; padding:3px 6px; box-shadow:0 1px 7px #0008; }
+.eor-tile span { padding-top:6px; line-height:1.35; }
+.eor-tile:hover span { color:var(--yellow); }
+.eor-tile:hover img { outline:1px solid var(--yellow); }
+dialog.eor-zoom { width:min(536px,92vw,62vh); border:0; background:transparent; max-height:96vh; }
+.eor-zoom button { display:block; padding:0; width:100%; cursor:zoom-out; }
+.eor-zoom img { display:block; width:100%; height:auto; }
+.eor-zoom span { position:absolute; right:5px; top:5px; background:#10151e; border:1px solid var(--muted); border-radius:50%; width:32px; height:32px; font-size:20px; }
+#side-error { color:var(--red); }
+@media(max-width:1020px) {
+  .nav { gap:18px; }
+  .eor-results th button,.eor-results td,.eor-performer { padding-left:11px; padding-right:11px; }
+  .eor-portraits img { width:26px; height:34px; }
+  .eor-results th:nth-child(3) { width:15%; }
+  .eor-bar { display:none; }
+  .eor-band { width:55%; }
+}
+@media(max-width:760px) {
+  .nav { gap:0 15px; flex-wrap:wrap; height:auto; justify-content:space-between; }
+  .nav>button { min-height:42px; }
+  .nav>a { display:none; }
+  .nav>button { padding:0; }
+  .eor-head h1 { font-size:28px; }
+  .eor-head p:not(.eyebrow),.eor-feature p { font-size:12px; }
+  .eor-feature { padding:14px; }
+  .eor-band { width:70%; opacity:.55; mask-image:linear-gradient(90deg,transparent,#000 90%); }
+  .eor-feature p { max-width:210px; }
+  .eor-filters { gap:4px; }
+  .eor-filters button { padding:6px 7px; font-size:11px; gap:4px; }
+  .eor-toolbar { gap:9px; }
+  .eor-results table,.eor-results thead,.eor-results tbody { display:block; }
+  .eor-results tr { display:grid; grid-template-columns:24% 20% 28% 28%; align-items:center; padding:0 8px; border-bottom:1px solid var(--line); }
+  .eor-results th:nth-child(n),.eor-results td { width:auto; border:0; padding:0; }
+  .eor-results thead { background:#202937; }
+  .eor-results th button { font-size:10px; letter-spacing:0; padding:10px 0; }
+  .eor-results th:last-child,.eor-results td:last-child { grid-column:1/-1; }
+  .eor-results th:last-child button { padding:0 0 8px; }
+  .eor-results td:not(:last-child) { padding:11px 0 6px; font-size:13px; }
+  .eor-results small { font-size:10px; }
+  .eor-code b { width:21px; height:24px; font-size:13px; }
+  .eor-performer { padding:5px 0 11px; gap:9px; min-height:48px; }
+  .eor-grid { grid-template-columns:repeat(auto-fill,minmax(100px,1fr)); gap:12px 8px; }
+  .eor-actions .button { padding:9px 10px; font-size:11px; }
+  .eor-results tbody tr:last-child { border-bottom:0; }
+}
+
 </style>
 </head>
 <body>
-  <header class="header"><a class="brand" href="#" id="home" aria-label="Choom Deck Lab home"><span class="brand-mark">C<span>///</span></span><span>CHOOM<span class="brand-sub">DECK LAB <span class="version">v1.3</span></span></span></a><div class="header-note">CYBERPUNK TRADING CARD GAME<span>COLLECT. BUILD. REPEAT.</span></div><div class="header-actions"><span id="save-state" class="save-state"><i></i> Saved on this device</span><button id="backup" class="button ghost small"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Backup</button><button id="restore" class="button ghost small"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg> Restore</button></div></header>
-  <nav class="nav" aria-label="Workspace"><button data-tab="builder" class="active">01 <span>Deck builder</span></button><button data-tab="collection">02 <span>My collections</span><b id="collection-badge">0</b></button><button data-tab="decks">03 <span>Saved decks</span><b id="decks-badge">1</b></button><a href="#" id="about">Card database & credits ↗</a></nav>
+  <header class="header"><a class="brand" href="#" id="home" aria-label="Choom Deck Lab home"><span class="brand-mark">C<span>///</span></span><span>CHOOM<span class="brand-sub">DECK LAB <span class="version">v1.6</span></span></span></a><div class="header-note">CYBERPUNK TRADING CARD GAME<span>COLLECT. BUILD. REPEAT.</span></div><div class="header-actions"><span id="save-state" class="save-state"><i></i> Saved on this device</span><button id="backup" class="button ghost small"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Backup</button><button id="restore" class="button ghost small"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg> Restore</button></div></header>
+  <nav class="nav" aria-label="Workspace"><button data-tab="builder" class="active">01 <span>Deck builder</span></button><button data-tab="collection">02 <span>My collections</span><b id="collection-badge">0</b></button><button data-tab="decks">03 <span>Saved decks</span><b id="decks-badge">1</b></button><button data-tab="plans">04 <span>Build plans</span><b id="plan-badge">1</b></button><button data-tab="regional">05 <span>Regional results</span></button><a href="#" id="about">Card database & credits ↗</a></nav>
   <main>
-    <div class="workspace-title"><div><p class="eyebrow">CYBERPUNK TCG / PERSONAL WORKSPACE</p><h1 id="page-title">Build your next deck<span>.</span></h1><p id="page-description">Your collection, the full card pool, and your next winning deck.</p></div><div class="workspace-actions"><button id="export-collection" class="button ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Export collection</button><button id="import-collection" class="button yellow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg> Import collection</button></div></div>
-    <section class="collection-manager" aria-label="Manage named collections">
+    <div class="workspace-title"><div><p class="eyebrow">CYBERPUNK TCG / PERSONAL WORKSPACE</p><h1 id="page-title">Build your next deck<span>.</span></h1><p id="page-description">Your collection, the full card pool, and your next winning deck.</p></div><div class="workspace-actions" id="workspace-actions"><button id="export-collection" class="button ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Export collection</button><button id="import-collection" class="button yellow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg> Import collection</button></div></div>
+    <section class="collection-manager" id="collection-manager" aria-label="Manage named collections">
       <label class="collection-editor-label">EDIT COLLECTION<select id="collection-editor" aria-label="Collection to edit"></select></label>
       <div class="collection-manager-actions"><button id="new-collection" class="button ghost small">+ New collection</button><button id="rename-collection" class="button ghost small">Rename</button><button id="delete-collection" class="button ghost small danger">Delete</button></div>
       <p id="collection-edit-note"></p>
     </section>
     <div id="onboarding" class="onboarding"><span class="onboard-icon">+</span><div><strong>Start with your collection.</strong><span>Paste a card list or add owned copies below. Cards unavailable in selected sources appear grey.</span></div><button id="try-example" class="text-button">Preview example →</button><button id="dismiss-onboarding" aria-label="Dismiss tip" class="icon-button">×</button></div>
     <section id="saved-decks" hidden></section>
+    <section id="build-plans" hidden></section>
+    <section id="regional" aria-label="Chicago regional results" hidden></section>
     <div id="workbench" class="workbench">
       <aside id="filters" class="filters"><div class="filter-heading"><h2>Filter cards</h2><button id="reset-filters" class="text-button muted">Reset</button></div><fieldset class="deck-sources-field"><legend>Deck sources</legend><p class="source-help">Combine checked collections. Higher sources supply copies first.</p><div id="deck-source-choices"></div><p id="pool-summary" class="source-help"></p></fieldset><label class="field source-card-filter">From collection<select id="filter-collection"><option value="">Any selected source</option></select></label><fieldset><legend>Availability</legend><div class="segmented" id="ownership"><button data-owner="all" class="active">All cards</button><button data-owner="owned">Owned</button><button data-owner="missing">Unowned</button></div></fieldset><fieldset><legend>Color</legend><div id="color-filters" class="color-filters"></div></fieldset><label class="field">Card type<select id="filter-type"><option value="">All types</option></select></label><label class="field">Rarity<select id="filter-rarity"><option value="">All rarities</option></select></label><div class="field"><span>Cost <small>€$</small></span><div class="range"><input id="cost-min" type="number" min="0" max="99" placeholder="Min" aria-label="Minimum cost"><span>—</span><input id="cost-max" type="number" min="0" max="99" placeholder="Max" aria-label="Maximum cost"></div></div><div class="field"><span>RAM</span><div class="range"><input id="ram-min" type="number" min="0" max="99" placeholder="Min" aria-label="Minimum RAM"><span>—</span><input id="ram-max" type="number" min="0" max="99" placeholder="Max" aria-label="Maximum RAM"></div></div><label class="field">Tag<select id="filter-tag"><option value="">All tags</option></select></label><label class="field">Keyword<select id="filter-keyword"><option value="">All keywords</option></select></label><label class="field">Set / printing<select id="filter-set"><option value="">All sets</option></select></label><div class="check-filters"><label><input type="checkbox" id="filter-sellable"> Sellable cards <span>€$</span></label><label><input type="checkbox" id="filter-compatible"> Within Legend RAM</label><label><input type="checkbox" id="filter-in-deck"> In current deck</label></div><div class="database-note"><span class="status-dot"></span> LOCAL CARD DATABASE<strong id="database-count">Loading catalog…</strong><span id="database-date"></span><button id="sources" class="text-button">View sources ↗</button></div></aside>
       <section class="catalog" aria-label="Card catalog"><div class="catalog-toolbar"><label class="search"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></span><input id="search" type="search" placeholder="Search cards, rules, or tags…" aria-label="Search cards"><kbd>/</kbd></label><button id="mobile-filters" class="button ghost" aria-expanded="false" aria-controls="filters">Filters</button></div><div class="catalog-controls"><span id="result-count" role="status">Loading cards…</span><div><select id="sort" aria-label="Sort cards"><option value="name">Name: A–Z</option><option value="name-desc">Name: Z–A</option><option value="cost">Cost: low to high</option><option value="cost-desc">Cost: high to low</option><option value="ram">RAM: low to high</option><option value="power">Power: high to low</option><option value="owned">Most owned</option><option value="color">Color</option><option value="type">Card type</option></select><div class="view-toggle"><button id="grid-view" class="active" aria-pressed="true" aria-label="Grid view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button><button id="list-view" aria-pressed="false" aria-label="List view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h1M3 12h1M3 19h1"/></svg></button></div></div></div><div id="card-grid" class="card-grid"></div><div id="empty-results" class="empty" hidden><span>∅</span><h3>No cards found</h3><p>Try a different search or reset your filters.</p><button id="empty-reset" class="button ghost">Reset filters</button></div><button id="load-more" class="button ghost load-more" hidden>Load more cards</button></section>
@@ -510,6 +678,37 @@ function parseList(text, cards) {
   });
   return { quantities, errors, matched, count: Object.values(quantities).reduce((a, b) => a + b, 0) };
 }
+// Main-deck statistics exclude the sideboard. Inventory demand includes both zones.
+function deckCopies(deck) {
+  const copies = { ...deck.cards };
+  for (const [id, q] of Object.entries(deck.sideboard || {})) copies[id] = (copies[id] || 0) + q;
+  return copies;
+}
+// Keep all copies in each deck together, including the sideboard, before comparing decks.
+function calculateBuildPlan(decks, collections, byId, { shareCards = true, includeSideboards = true } = {}) {
+  const demand = new Map();
+  for (const deck of decks) for (const [id, q] of Object.entries(includeSideboards ? deckCopies(deck) : deck.cards)) if (q > 0) {
+    if (!demand.has(id)) demand.set(id, {});
+    demand.get(id)[deck.id] = q;
+  }
+  const rows = [...demand].map(([id, perDeck]) => {
+    const card = byId.get(id);
+    if (!card) return null;
+    const quantities = Object.values(perDeck);
+    const separate = quantities.reduce((n, q) => n + q, 0);
+    const required = shareCards ? Math.max(...quantities) : separate;
+    const stock = Object.fromEntries(collections.map(c => [c.id, c.cards[id] || 0]));
+    const available = Object.values(stock).reduce((n, q) => n + q, 0);
+    const extraLimit = card.type === 'Legend' ? 1 : 3;
+    const extra = collections.reduce((n, c) => n + Math.max(0, stock[c.id] - extraLimit), 0);
+    return { id, card, perDeck, required, separate, stock, available, missing: Math.max(0, required - available), extra };
+  }).filter(Boolean).sort((a, b) => Number(b.missing > 0) - Number(a.missing > 0) || a.card.displayName.localeCompare(b.card.displayName));
+  const requiredCopies = rows.reduce((n, r) => n + r.required, 0);
+  const separateCopies = rows.reduce((n, r) => n + r.separate, 0);
+  const missingCopies = rows.reduce((n, r) => n + r.missing, 0);
+  const extraCopies = rows.reduce((n, r) => n + r.extra, 0);
+  return { decks, collections, rows, includeSideboards, shareCards, separateCopies, requiredCopies, missingCopies, extraCopies, missing: Object.fromEntries(rows.filter(r => r.missing).map(r => [r.id, r.missing])) };
+}
 function deckStats(deck, cards, owned = {}) {
   const byId = new Map(cards.map(c => [c.id, c]));
   const rows = Object.entries(deck.cards).filter(([id, q]) => byId.has(id) && q > 0).map(([id, q]) => ({ card: byId.get(id), quantity: q }));
@@ -520,23 +719,24 @@ function deckStats(deck, cards, owned = {}) {
   const count = main.reduce((n, r) => n + r.quantity, 0);
   const legendCount = legends.reduce((n, r) => n + r.quantity, 0);
   const sellable = main.filter(r => r.card.sellable).reduce((n, r) => n + r.quantity, 0);
-  const missing = rows.map(r => ({ ...r, missing: Math.max(0, r.quantity - (owned[r.card.id] || 0)) })).filter(r => r.missing);
+  const supplyRows = Object.entries(deckCopies(deck)).filter(([id, q]) => byId.has(id) && q > 0).map(([id, quantity]) => ({ card: byId.get(id), quantity }));
+  const missing = supplyRows.map(r => ({ ...r, missing: Math.max(0, r.quantity - (owned[r.card.id] || 0)) })).filter(r => r.missing);
   const issues = [];
   if (legendCount !== 3) issues.push(`Choose exactly 3 Legends (${legendCount}/3).`);
   if (count < 40 || count > 50) issues.push(`Draw deck needs 40–50 cards (${count} selected).`);
-  rows.forEach(({ card: c, quantity: q }) => {
+  supplyRows.forEach(({ card: c, quantity: q }) => {
     if (q > (c.type === 'Legend' ? 1 : 3)) issues.push(`${c.displayName}: exceeds the ${c.type === 'Legend' ? 1 : 3}-copy limit.`);
     if (c.legality === 'not-legal') issues.push(`${c.displayName}: not legal in the source catalog.`);
     if (c.type !== 'Legend' && (c.ram == null || c.ram > ram[c.color])) issues.push(`${c.displayName}: needs ${c.ram ?? 'unknown'} ${c.color} RAM; Legends supply ${ram[c.color]}.`);
   });
   const curve = Array.from({ length: 10 }, (_, cost) => ({ cost, quantity: main.filter(r => (r.card.cost ?? -1) === cost).reduce((s, r) => s + r.quantity, 0) }));
-  return { rows, legends, main, ram, count, legendCount, sellable, missing, issues, curve, averageCost: count ? main.reduce((n, r) => n + (r.card.cost || 0) * r.quantity, 0) / count : 0 };
+  return { rows, supplyRows, legends, main, ram, count, legendCount, sellable, missing, issues, curve, averageCost: count ? main.reduce((n, r) => n + (r.card.cost || 0) * r.quantity, 0) / count : 0 };
 }
 function exportList(quantities, cards) {
   return cards.filter(c => quantities[c.id] > 0).sort((a, b) => (a.type === 'Legend' ? 0 : 1) - (b.type === 'Legend' ? 0 : 1) || a.displayName.localeCompare(b.displayName)).map(c => `${quantities[c.id]} ${c.displayName}`).join('\n');
 }
 function filterCards(cards, f, owned, deck) {
-  const stats = deckStats(deck, cards, owned);
+  const stats = deckStats(deck, cards, owned), demand = deckCopies(deck);
   const terms = String(f.search || '').toLowerCase().trim().split(/\s+/).filter(Boolean);
   return cards.filter(c => {
     const haystack = [c.displayName, c.rules, c.number, c.rarity, c.type, ...c.tags, ...c.keywords].join(' ').toLowerCase();
@@ -545,8 +745,8 @@ function filterCards(cards, f, owned, deck) {
       (!f.rarity || c.rarity === f.rarity) && (!f.set || c.sets.includes(f.set)) &&
       (!f.tag || c.tags.includes(f.tag)) && (!f.keyword || c.keywords.includes(f.keyword)) &&
       (f.ownership !== 'owned' || owned[c.id] > 0) && (f.ownership !== 'missing' || !owned[c.id]) &&
-      (f.ownership !== 'short' || (deck.cards[c.id] || 0) > (owned[c.id] || 0)) &&
-      (!f.sellable || c.sellable) && (!f.inDeck || deck.cards[c.id] > 0) &&
+      (f.ownership !== 'short' || (demand[c.id] || 0) > (owned[c.id] || 0)) &&
+      (!f.sellable || c.sellable) && (!f.inDeck || demand[c.id] > 0) &&
       (!f.compatible || c.type === 'Legend' || c.ram != null && c.ram <= stats.ram[c.color]) &&
       (f.costMin === '' || f.costMin == null || c.cost != null && c.cost >= Number(f.costMin)) &&
       (f.costMax === '' || f.costMax == null || c.cost != null && c.cost <= Number(f.costMax)) &&
@@ -594,23 +794,39 @@ function validateBackup(data, cards) {
   const decks = data.decks.map(d => {
     if (!d || !validId(d.id) || deckIds.has(d.id) || typeof d.name !== 'string' || d.name.length > 100) throw Error('Invalid deck information.');
     deckIds.add(d.id); check(d.cards);
+    const sideboard = d.sideboard ?? {};
+    check(sideboard);
+    const demand = deckCopies({ cards: d.cards, sideboard });
     const sourceIds = data.schemaVersion === 1 ? [collections[0].id] : d.collectionIds;
     if (!Array.isArray(sourceIds) || new Set(sourceIds).size !== sourceIds.length || sourceIds.some(id => !collectionIds.has(id))) throw Error('Invalid deck collection sources.');
     const rawAssignments = d.assignments ?? {};
     if (!rawAssignments || typeof rawAssignments !== 'object' || Array.isArray(rawAssignments)) throw Error('Invalid copy assignments.');
     const assignments = Object.fromEntries(Object.entries(rawAssignments).map(([id, values]) => {
-      if (!ids.has(id) || !d.cards[id] || !values || typeof values !== 'object' || Array.isArray(values)) throw Error('Invalid assigned card.');
+      if (!ids.has(id) || !demand[id] || !values || typeof values !== 'object' || Array.isArray(values)) throw Error('Invalid assigned card.');
       let total = 0;
       for (const [sourceId, q] of Object.entries(values)) {
         if (!sourceIds.includes(sourceId) || !Number.isInteger(q) || q < 0 || q > 9999) throw Error('Invalid assigned collection or quantity.');
         total += q;
       }
-      if (total > d.cards[id]) throw Error('Assigned copies exceed the deck quantity.');
+      if (total > demand[id]) throw Error('Assigned copies exceed the deck quantity.');
       return [id, { ...values }];
     }));
-    return { id: d.id, name: d.name, cards: { ...d.cards }, collectionIds: [...sourceIds], assignments };
+    const deck = { id: d.id, name: d.name, cards: { ...d.cards }, collectionIds: [...sourceIds], assignments };
+    if (d.sideboard != null) deck.sideboard = { ...sideboard };
+    if (typeof d.listId === 'string' && /^[a-f0-9-]{36}$/.test(d.listId)) deck.listId = d.listId;
+    return deck;
   });
-  return { schemaVersion: 2, collections, activeCollection: collectionIds.has(data.activeCollection) ? data.activeCollection : collections[0].id, decks, activeDeck: deckIds.has(data.activeDeck) ? data.activeDeck : decks[0].id };
+  const activeDeck = deckIds.has(data.activeDeck) ? data.activeDeck : decks[0].id;
+  const planDeckIds = data.planDeckIds == null ? [activeDeck] : data.planDeckIds;
+  if (!Array.isArray(planDeckIds) || planDeckIds.some(id => typeof id !== 'string')) throw Error('Invalid build plan deck selection.');
+  const validPlanDeckIds = [...new Set(planDeckIds.filter(id => deckIds.has(id)))];
+  const defaultPlanCollections = decks.filter(d => validPlanDeckIds.includes(d.id)).flatMap(d => d.collectionIds);
+  const planCollectionIds = data.planCollectionIds == null ? (defaultPlanCollections.length ? defaultPlanCollections : decks.find(d => d.id === activeDeck).collectionIds) : data.planCollectionIds;
+  if (!Array.isArray(planCollectionIds) || planCollectionIds.some(id => typeof id !== 'string')) throw Error('Invalid build plan collection selection.');
+  const validPlanCollectionIds = [...new Set(planCollectionIds.filter(id => collectionIds.has(id)))];
+  // Preserve the shopping totals of multi-deck plans saved before sharing was available.
+  const planShareCards = typeof data.planShareCards === 'boolean' ? data.planShareCards : validPlanDeckIds.length < 2;
+  return { schemaVersion: 2, collections, activeCollection: collectionIds.has(data.activeCollection) ? data.activeCollection : collections[0].id, decks, activeDeck, planDeckIds: validPlanDeckIds, planCollectionIds: validPlanCollectionIds, planShareCards, ...(data.planSideboards === false ? { planSideboards: false } : {}) };
 }
 
 // Collection pools and copy allocation are pure: saved decks never consume stock.
@@ -649,6 +865,214 @@ function allocateDeck(deck, collections) {
   }
   return { rows, totals, missing, unassigned };
 }
+
+// Melee event 465376, final standings and individual decklists, retrieved 2026-12-14.
+// Counts include only ranked players. Seven rows had no identifiable list.
+// #1702 listed three green Legends in the draw deck. They are separated below.
+// Each row stores aggregate match records and the highest-ranked list in its group.
+const chicago = {
+  entrants: 1715,
+  url: 'https://melee.gg/Tournament/View/465376',
+  rows: [
+    {"combo":"YYR","decks":406,"wins":1262,"losses":1352,"draws":244,"rank":32,"player":"JaykeCR","record":"9-2-0","listId":"39845a08-6a14-420e-afc7-b51e00397d40","cards":{"adam-smasher-ender-of-legends":1,"river-ward-detective-on-the-hunt":1,"viktor-vektor-sit-down-and-relax":1,"secondhand-bombus":3,"augmented-negotiators":2,"meredith-stout-stone-cold-corpo":3,"maxtac-suppression-team":2,"rockn-rockerboy":2,"johnny-silverhand-never-stop-fighting":3,"mandibular-upgrade":2,"mantis-blades":3,"adrenaline-converter":3,"arasaka-emergency-radioport":1,"satori-sword-of-saburo":2,"zetatech-faceplate":3,"detonate":2,"safety-override":3,"live-with-the-aftermath":3,"bootleg-black-sapphire-show":3},"sideboard":{"royce-don-t-call-me-simon":3,"heywood-ripperdoc":2,"maxtac-suppression-team":1,"offduty-malfini":1}},
+    {"combo":"GGR","decks":338,"wins":1197,"losses":1144,"draws":139,"rank":7,"player":"Cer0","record":"10-2-1","listId":"7b92b322-a4fe-4d35-846b-1d568945e78e","cards":{"jackie-welles-mama-s-favorite":1,"padre-man-of-the-cross":1,"v-streetkid":1,"corpo-security":2,"maxtac-squadron":3,"meredith-stout-stone-cold-corpo":3,"pepe-najarro-working-doubles":3,"maxtac-av":3,"johnny-silverhand-never-stop-fighting":2,"mantis-blades":3,"satori-sword-of-saburo":1,"sandevistan":3,"overwatch-panam-s-gift":3,"peace-offering":2,"synapse-burnout":3,"memory-relapse":3,"wild-in-the-streets":3,"don-t-fear-the-reaper":3},"sideboard":{"detonate":2,"riding-nomad":2,"royce-don-t-call-me-simon":2,"riot-shield":1}},
+    {"combo":"BBG","decks":305,"wins":1039,"losses":1032,"draws":113,"rank":1,"player":"Ryan Miles","record":"13-1-1","listId":"f771b83e-ce66-409d-907f-2071ffa1b958","cards":{"alt-cunningham-soulkiller-architect":1,"hanako-arasaka-daughter-of-the-emperor":1,"jackie-welles-pour-one-out-for-me":1,"jacked-in-voodoo-boy":3,"valentino-street-racer":2,"pepe-najarro-working-doubles":3,"maman-brigitte-spirit-of-death":3,"riot-shield":1,"netwatch-netdriver":1,"floor-it":3,"peace-offering":3,"trust-no-one":3,"take-control":2,"three-mouths-one-desire":3,"chrome-reverie":1,"nocturne-op55-n1":3,"pyramid-song":3,"les-e-le-mens":3,"towerfall":3},"sideboard":{"delamain-rideshare-ai":2,"memory-relapse":1,"mox-inciters":1,"riot-shield":1,"valentino-street-racer":1,"we-gotta-live-together":1}},
+    {"combo":"RRG","decks":216,"wins":748,"losses":747,"draws":74,"rank":20,"player":"ohN","record":"9-2-0","listId":"44b61e17-4adb-40e6-ad80-b9ab5545816d","cards":{"adam-smasher-ender-of-legends":1,"padre-man-of-the-cross":1,"v-streetkid":1,"maelstrom-zealots":3,"meredith-stout-stone-cold-corpo":3,"pepe-najarro-working-doubles":3,"animals-wrecker":3,"yorinobu-arasaka-steel-dragon":3,"mantis-blades":3,"riot-shield":1,"detonate":3,"industrial-assembly":3,"peace-offering":3,"synapse-burnout":3,"bonnie-and-clyde":3,"memory-relapse":3,"carnage-at-the-colosseum":3},"sideboard":{"6th-street-recruits":3,"royce-don-t-call-me-simon":3,"sandayu-oda-hanako-s-guardian":1}},
+    {"combo":"YYB","decks":87,"wins":309,"losses":297,"draws":37,"rank":2,"player":"YBE_arlecc","record":"12-2-1","listId":"211de625-c600-4b66-b217-7c272a6e136b","cards":{"muamar-reyes-el-capita-n":1,"river-ward-detective-on-the-hunt":1,"v-corporate-exile":1,"dexter-deshawn-one-last-chance":3,"mox-inciters":2,"psycho-squad":2,"lizzy-wizzy-delicate-weapon":2,"maxtac-suppression-team":1,"placide-voodoo-sentinel":3,"adrenaline-converter":3,"zetatech-faceplate":3,"afterparty-at-lizzie-s":3,"floor-it":3,"safety-override":3,"chrome-reverie":3,"live-with-the-aftermath":3,"nocturne-op55-n1":3,"bootleg-black-sapphire-show":3},"sideboard":{"caliber-totentanz-s-top-dog":3,"jacked-in-voodoo-boy":1,"maxtac-suppression-team":1,"modded-kusanagi":1,"psycho-squad":1}},
+    {"combo":"GGY","decks":73,"wins":325,"losses":238,"draws":25,"rank":4,"player":"UrborgMage","record":"11-3-0","listId":"2bb3c860-d196-49be-8f21-91be06efaf0e","cards":{"goro-takemura-hands-unclean":1,"jackie-welles-mama-s-favorite":1,"muamar-reyes-el-capita-n":1,"corpo-security":3,"dexter-deshawn-one-last-chance":3,"maxtac-squadron":3,"valentino-street-racer":3,"maxtac-av":3,"rockn-rockerboy":1,"zetatech-faceplate":3,"sandevistan":3,"overwatch-panam-s-gift":3,"synapse-burnout":2,"corporate-surveillance":2,"memory-relapse":3,"we-gotta-live-together":2,"wild-in-the-streets":3,"don-t-fear-the-reaper":3},"sideboard":{"maxtac-suppression-team":2,"riding-nomad":2,"take-control":2,"heywood-ripperdoc":1}},
+    {"combo":"BBR","decks":46,"wins":141,"losses":164,"draws":18,"rank":5,"player":"Christian Calcano","record":"10-1-2","listId":"dbcc292f-09bd-4e69-969d-2f26aa9fb347","cards":{"alt-cunningham-soulkiller-architect":1,"dexter-deshawn-off-the-grid":1,"wakako-okada-peace-and-harmony":1,"jacked-in-voodoo-boy":3,"6th-street-recruits":3,"meredith-stout-stone-cold-corpo":1,"psycho-squad":3,"lizzy-wizzy-delicate-weapon":1,"mt0d12-flathead":1,"maman-brigitte-spirit-of-death":1,"royce-don-t-call-me-simon":1,"detonate":1,"floor-it":3,"industrial-assembly":3,"trust-no-one":3,"three-mouths-one-desire":3,"chrome-reverie":1,"nocturne-op55-n1":3,"pyramid-song":3,"les-e-le-mens":3,"towerfall":3},"sideboard":{"royce-don-t-call-me-simon":2,"detonate":1,"maman-brigitte-spirit-of-death":1,"meredith-stout-stone-cold-corpo":1,"modded-kusanagi":1,"over-the-edge":1}},
+    {"combo":"RRY","decks":46,"wins":135,"losses":168,"draws":13,"rank":74,"player":"schnee64","record":"8-3-0","listId":"d17622ca-30e7-4f35-b035-b51c00074f62","cards":{"adam-smasher-ender-of-legends":1,"muamar-reyes-el-capita-n":1,"v-streetkid":1,"secondhand-bombus":2,"6th-street-recruits":2,"meredith-stout-stone-cold-corpo":3,"offduty-malfini":2,"rockn-rockerboy":2,"animals-wrecker":3,"yorinobu-arasaka-steel-dragon":2,"mantis-blades":3,"satori-sword-of-saburo":3,"zetatech-faceplate":3,"afterparty-at-lizzie-s":3,"detonate":3,"industrial-assembly":3,"bonnie-and-clyde":3,"carnage-at-the-colosseum":3},"sideboard":{"royce-don-t-call-me-simon":3,"heywood-ripperdoc":2,"maxtac-suppression-team":2}},
+    {"combo":"RRB","decks":41,"wins":143,"losses":145,"draws":11,"rank":76,"player":"teague woodcock","record":"8-3-0","listId":"fe218506-9ebe-4160-99de-dd5aab157444","cards":{"dexter-deshawn-off-the-grid":1,"v-streetkid":1,"wakako-okada-peace-and-harmony":1,"6th-street-recruits":3,"meredith-stout-stone-cold-corpo":3,"psycho-squad":1,"lizzy-wizzy-delicate-weapon":2,"animals-wrecker":3,"yorinobu-arasaka-steel-dragon":2,"placide-voodoo-sentinel":1,"mantis-blades":3,"floor-it":3,"industrial-assembly":3,"bonnie-and-clyde":3,"chrome-reverie":3,"nocturne-op55-n1":3,"over-the-edge":1,"shattered-memories":3,"carnage-at-the-colosseum":3},"sideboard":{"detonate":2,"royce-don-t-call-me-simon":2,"modded-kusanagi":1,"placide-voodoo-sentinel":1,"yorinobu-arasaka-steel-dragon":1}},
+    {"combo":"GGB","decks":40,"wins":140,"losses":140,"draws":13,"rank":17,"player":"LuvSic","record":"9-2-0","listId":"35238b72-25bd-4047-82d4-d2a0ca20108c","cards":{"jackie-welles-mama-s-favorite":1,"padre-man-of-the-cross":1,"v-corporate-exile":1,"corpo-security":3,"maxtac-squadron":3,"pepe-najarro-working-doubles":3,"maxtac-av":3,"rogue-amendiares-queen-of-the-afterlife":1,"panam-palmer-strength-through-family":2,"dying-night-v-s-pistol":2,"riot-shield":2,"netwatch-netdriver":2,"sandevistan":3,"overwatch-panam-s-gift":3,"synapse-burnout":3,"nocturne-op55-n1":3,"memory-relapse":2,"wild-in-the-streets":2,"don-t-fear-the-reaper":3},"sideboard":{"riding-nomad":3,"take-control":2,"mox-inciters":1,"saul-bright-stormrider":1}},
+    {"combo":"YYY","decks":34,"wins":69,"losses":122,"draws":25,"rank":500,"player":"Toothey","record":"4-3-1","listId":"e6338dab-2a21-4461-ae8d-3643870e9708","cards":{"muamar-reyes-el-capita-n":1,"river-ward-detective-on-the-hunt":1,"rogue-amendiares-preem-solo":1,"secondhand-bombus":3,"dexter-deshawn-one-last-chance":3,"offduty-malfini":3,"maxtac-suppression-team":3,"adam-smasher-metal-over-meat":2,"kiroshi-optics":3,"mandibular-upgrade":3,"adrenaline-converter":3,"zetatech-faceplate":3,"gorilla-arms":3,"the-relic-experimental-biochip":2,"safety-override":3,"live-with-the-aftermath":3,"bootleg-black-sapphire-show":3},"sideboard":{"caliber-totentanz-s-top-dog":2,"heywood-ripperdoc":2,"jackie-welles-ride-or-die-choom":2,"adam-smasher-metal-over-meat":1}},
+    {"combo":"YYG","decks":27,"wins":96,"losses":94,"draws":12,"rank":28,"player":"Lukas Kaupa","record":"9-2-0","listId":"a5e16a25-13eb-4e28-aa1a-b51e0031a3a5","cards":{"jackie-welles-mama-s-favorite":1,"river-ward-detective-on-the-hunt":1,"viktor-vektor-sit-down-and-relax":1,"dexter-deshawn-one-last-chance":2,"pepe-najarro-working-doubles":3,"maxtac-av":2,"maxtac-suppression-team":1,"heywood-ripperdoc":1,"nadia-fighting-through-grief":2,"sandayu-oda-hanako-s-guardian":2,"saul-bright-stormrider":2,"kiroshi-optics":2,"mandibular-upgrade":3,"adrenaline-converter":3,"riot-shield":3,"zetatech-faceplate":3,"synapse-burnout":2,"live-with-the-aftermath":3,"memory-relapse":3,"bootleg-black-sapphire-show":3},"sideboard":{"caliber-totentanz-s-top-dog":2,"corpo-security":2,"heywood-ripperdoc":2,"nadia-fighting-through-grief":1}},
+    {"combo":"GRY","decks":20,"wins":74,"losses":62,"draws":9,"rank":11,"player":"Robert Bryant","record":"9-2-1","listId":"b4a73f70-8166-457f-a722-50ddce5bac25","cards":{"dexter-deshawn-off-the-grid":1,"jackie-welles-mama-s-favorite":1,"muamar-reyes-el-capita-n":1,"dexter-deshawn-one-last-chance":1,"valentino-street-racer":2,"meredith-stout-stone-cold-corpo":3,"pepe-najarro-working-doubles":3,"maxtac-av":3,"maxtac-suppression-team":2,"heywood-ripperdoc":1,"saul-bright-stormrider":1,"mantis-blades":3,"arasaka-emergency-radioport":2,"riot-shield":2,"satori-sword-of-saburo":3,"zetatech-faceplate":3,"detonate":3,"synapse-burnout":2,"take-control":1,"over-the-edge":3,"memory-relapse":2},"sideboard":{"royce-don-t-call-me-simon":3,"6th-street-recruits":1,"heywood-ripperdoc":1,"maxtac-suppression-team":1,"saul-bright-stormrider":1}},
+    {"combo":"BBB","decks":10,"wins":29,"losses":37,"draws":3,"rank":526,"player":"QuincyLK","record":"4-3-1","listId":"c341db56-e57b-40af-a4c8-0c0656b0616c","cards":{"jackie-welles-pour-one-out-for-me":1,"judy-a-lvarez-braindance-maestro":1,"v-corporate-exile":1,"jacked-in-voodoo-boy":3,"delamain-rideshare-ai":3,"mox-inciters":2,"psycho-squad":2,"lizzy-wizzy-delicate-weapon":2,"mt0d12-flathead":3,"dying-night-v-s-pistol":3,"trust-no-one":3,"reboot-optics":1,"three-mouths-one-desire":3,"chrome-reverie":3,"nocturne-op55-n1":3,"pyramid-song":3,"les-e-le-mens":3,"towerfall":3},"sideboard":{"maman-brigitte-spirit-of-death":2,"placide-voodoo-sentinel":2,"modded-kusanagi":1,"psycho-squad":1,"reboot-optics":1}},
+    {"combo":"BBY","decks":7,"wins":12,"losses":32,"draws":1,"rank":662,"player":"metatron_3000","record":"4-4-0","listId":"de7fb210-6445-4f2f-b696-9b3d249222df","cards":{"rogue-amendiares-preem-solo":1,"v-corporate-exile":1,"wakako-okada-peace-and-harmony":1,"jacked-in-voodoo-boy":3,"psycho-squad":3,"maxtac-suppression-team":3,"heywood-ripperdoc":2,"placide-voodoo-sentinel":2,"zetatech-faceplate":3,"netwatch-netdriver":2,"floor-it":2,"trust-no-one":3,"three-mouths-one-desire":3,"chrome-reverie":2,"nocturne-op55-n1":3,"pyramid-song":3,"les-e-le-mens":3,"towerfall":3},"sideboard":{"rita-wheeler-no-stupid-questions":3,"caliber-totentanz-s-top-dog":2,"offduty-malfini":2}},
+    {"combo":"BGY","decks":6,"wins":20,"losses":19,"draws":0,"rank":167,"player":"RJz","record":"7-4-0","listId":"212d5fcf-6553-450f-91cb-90e53464259c","cards":{"jackie-welles-mama-s-favorite":1,"river-ward-detective-on-the-hunt":1,"v-corporate-exile":1,"corpo-security":3,"dexter-deshawn-one-last-chance":2,"valentino-street-racer":3,"pacifica-netrunner":1,"pepe-najarro-working-doubles":3,"maxtac-suppression-team":2,"rogue-amendiares-queen-of-the-afterlife":3,"dying-night-v-s-pistol":3,"riot-shield":3,"zetatech-faceplate":3,"netwatch-netdriver":3,"peace-offering":2,"synapse-burnout":2,"cyberpsychosis":2,"nocturne-op55-n1":3,"memory-relapse":3},"sideboard":{"caliber-totentanz-s-top-dog":3,"heywood-ripperdoc":2,"nadia-fighting-through-grief":2}},
+    {"combo":"BGR","decks":3,"wins":7,"losses":11,"draws":1,"rank":746,"player":"Jarballz","record":"4-4-0","listId":"24883ddc-6778-4d53-a6a7-2f2210386e1e","cards":{"evelyn-parker-beautiful-enigma":1,"goro-takemura-hands-unclean":1,"royce-psycho-on-the-edge":1,"corpo-security":2,"ruthless-lowlife":2,"la-llorona-ghost-of-the-past":3,"mox-inciters":3,"6th-street-recruits":3,"meredith-stout-stone-cold-corpo":3,"mantis-blades":3,"riot-shield":3,"satori-sword-of-saburo":3,"netwatch-netdriver":3,"detonate":3,"floor-it":3,"synapse-burnout":1,"nocturne-op55-n1":3,"memory-relapse":2},"sideboard":{"chrome-reverie":2,"royce-don-t-call-me-simon":2,"sandayu-oda-hanako-s-guardian":2,"corpo-security":1}},
+    {"combo":"BRY","decks":2,"wins":15,"losses":7,"draws":0,"rank":86,"player":"Pleaseenteraname","record":"8-3-0","listId":"fb04ec8a-430c-4dda-bbf7-f3d7ad19a943","cards":{"dexter-deshawn-off-the-grid":1,"muamar-reyes-el-capita-n":1,"v-corporate-exile":1,"augmented-negotiators":3,"6th-street-recruits":3,"meredith-stout-stone-cold-corpo":2,"rockn-rockerboy":3,"heywood-ripperdoc":1,"johnny-silverhand-never-stop-fighting":3,"placide-voodoo-sentinel":2,"mantis-blades":3,"satori-sword-of-saburo":1,"zetatech-faceplate":3,"netwatch-netdriver":3,"detonate":3,"floor-it":3,"industrial-assembly":1,"nocturne-op55-n1":3,"over-the-edge":3},"sideboard":{"royce-don-t-call-me-simon":3,"heywood-ripperdoc":2,"secondhand-bombus":2}},
+    {"combo":"GGG","decks":1,"wins":0,"losses":4,"draws":0,"rank":1702,"player":"BigBord","record":"0-4-0","listId":"0fab1911-b544-4b1a-9ec6-b4d10129df9c","cards":{"corpo-security":3,"corporate-surveillance":3,"emergency-atlus":3,"maxtac-squadron":3,"memory-relapse":3,"overwatch-panam-s-gift":3,"panam-palmer-strength-through-family":3,"peace-offering":3,"riot-shield":3,"sandevistan":3,"saul-bright-stormrider":3,"wild-in-the-streets":3,"zetatech-berserk":3,"goro-takemura-losing-his-way":2,"maelstrom-zealots":2,"nadia-fighting-through-grief":2,"riding-nomad":2,"hanako-arasaka-daughter-of-the-emperor":1,"padre-man-of-the-cross":1,"panam-palmer-nomad-cavalry":1},"sideboard":{"valentino-street-racer":3,"don-t-fear-the-reaper":2,"maxtac-heavy":2}}
+  ]
+};
+
+
+// The same renderer is used for the server and the single-file build.
+function createRegionalView(event, { getState, card, esc, color, download, getPlan, sharingOption, switchTab, addList }) {
+  const host = document.getElementById('regional');
+  const names = { R: 'Red', G: 'Green', B: 'Blue', Y: 'Yellow' };
+  const total = map => Object.values(map).reduce((n, q) => n + q, 0);
+  const original = row => 'https://melee.gg/Decklist/View/' + row.listId;
+  const percent = rate => (100 * rate).toFixed(2) + '%';
+  const count = n => n.toLocaleString('en-US');
+  const rows = event.rows.map(r => ({
+    ...r, share: r.decks / event.entrants, rate: r.wins / (r.wins + r.losses)
+  }));
+  const classified = rows.reduce((n, r) => n + r.decks, 0);
+  const fromEvent = d => rows.some(row => row.listId === d.listId);
+  const saved = row => getState().decks.find(d => d.listId === row.listId);
+  const planned = row => getState().planDeckIds.includes(saved(row)?.id);
+  const legendIds = row => Object.keys(row.cards).filter(id => card(id).type === 'Legend');
+  const crew = row => legendIds(row).map(id => card(id).name).join(' / ');
+  const colors = code => `<span class="eor-code" aria-label="${[...code].map(k => names[k]).join(', ')}" title="${[...code].map(k => names[k]).join(' + ')}">${[...code].map(k => `<b style="--ink:${color(names[k])}">${k}</b>`).join('')}</span>`;
+  const ext = (href, text) => `<a class="eor-source" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(text)} ↗</a>`;
+  let sort = 'decks', direction = -1, filter = '', lastViewed = '', scrollTop = 0;
+  function visibleRows() {
+    return rows.filter(r => !filter || r.combo.includes(filter)).sort((a, b) => {
+      const n = sort === 'combo' ? a.combo.localeCompare(b.combo) : a[sort] - b[sort];
+      return direction * n || a.rank - b.rank;
+    });
+  }
+  function exportSheet() {
+    const data = [['Color combo', 'Decks', '% of field', 'Match win rate', 'Best performer', 'Place', 'Player W-L-D', 'Melee decklist', 'Combo wins', 'Combo losses', 'Combo draws', 'Total field', 'Three Legends']];
+    for (const r of visibleRows()) data.push([r.combo, r.decks, percent(r.share), percent(r.rate), r.player, r.rank, r.record, original(r), r.wins, r.losses, r.draws, event.entrants, crew(r)]);
+    const csv = data.map(row => row.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\r\n');
+    download('Chicago-Regional-2026' + (filter ? '-' + names[filter] : '') + '.csv', '\ufeff' + csv, 'text/csv;charset=utf-8');
+  }
+  function planButton(plan = getPlan()) {
+    const eventCount = plan.decks.filter(fromEvent).length;
+    return `<button class="button ${eventCount ? 'yellow' : 'ghost'}" data-eor-plan>Build plans${eventCount ? ' · ' + plan.missingCopies + ' missing' : ''} →</button>`;
+  }
+  function imageTag(id, alt = '') {
+    return `<img data-eor-image="${esc(id)}" alt="${esc(alt)}" loading="lazy" decoding="async" width="536" height="750">`;
+  }
+  function loadArt(scope) {
+    for (const img of scope.querySelectorAll('img[data-eor-image]')) img.src = card(img.dataset.eorImage).image;
+  }
+  function rowHtml(r) {
+    const badge = planned(r) ? '<span class="eor-added">✓ In plan</span>' : '';
+    return `<tr>
+      <td>${colors(r.combo)}</td>
+      <td class="eor-num">${count(r.decks)}</td>
+      <td class="eor-num"><div class="eor-share"><span class="eor-bar" aria-hidden="true"><i style="width:${r.share * 100}%"></i></span>${percent(r.share)}</div></td>
+      <td class="eor-num"><strong class="${r.rate >= .5 ? 'eor-up' : ''}">${percent(r.rate)}</strong><small>${count(r.wins)}–${count(r.losses)}–${count(r.draws)}</small></td>
+      <td><a class="eor-performer" href="#chicago/${r.combo}" aria-label="View ${r.combo} deck by ${esc(r.player)}, place ${r.rank}">
+        <span class="eor-portraits" aria-hidden="true">${legendIds(r).map(id => imageTag(id)).join('')}</span>
+        <span class="eor-pilot"><b><span class="eor-rank">#${r.rank}</span> ${esc(r.player)} ${badge}</b><small>${esc(crew(r))}</small></span><span class="eor-arrow">→</span>
+      </a></td>
+    </tr>`;
+  }
+  function renderTable() {
+    const shown = visibleRows();
+    const cols = [['combo', 'Colors'], ['decks', 'Decks'], ['share', '% of field'], ['rate', 'Win rate'], ['rank', 'Best performer']];
+    host.querySelector('.eor-results').innerHTML = `
+      <table aria-label="Chicago Regional by Legend colors"><thead><tr>${cols.map(([key, title]) => `<th scope="col" aria-sort="${sort === key ? direction === 1 ? 'ascending' : 'descending' : 'none'}"><button data-eor-sort="${key}">${title}<span>${sort === key ? direction === 1 ? ' ↑' : ' ↓' : ' ↕'}</span></button></th>`).join('')}</tr></thead>
+      <tbody>${shown.map(rowHtml).join('')}</tbody></table>`;
+    host.querySelector('.eor-count').textContent = shown.length + ' of ' + rows.length + ' combinations';
+    loadArt(host.querySelector('.eor-results'));
+  }
+  function renderSummary() {
+    const winner = rows.find(r => r.rank === 1);
+    host.innerHTML = `<header class="eor-head">
+      <div><p class="eyebrow">EDGERUNNER OPEN REGIONAL &nbsp; / &nbsp; DEC 12–13, 2026</p>
+      <h1>Chicago <span>Regional</span></h1>
+      <p>${count(event.entrants)} players · ${count(classified)} decks with known colors · ${rows.length} combinations</p></div>
+      <div class="eor-actions"><button class="button ghost" data-eor-export>Download CSV ↓</button>${planButton()}</div>
+    </header>
+    <div class="eor-feature">
+      <div><div class="eyebrow">CHAMPION &nbsp; / &nbsp; ${winner.record}</div>
+        <a href="#chicago/${winner.combo}">${esc(winner.player)} <span>↗</span></a>
+        <p>${esc(crew(winner))}</p>
+      </div><div class="eor-band" aria-hidden="true">${legendIds(winner).map(id => imageTag(id)).join('')}</div>
+    </div>
+    <div class="eor-toolbar">
+      <div class="eor-filters" role="group" aria-label="Filter by Legend color">${['', 'R', 'G', 'B', 'Y'].map(k => `<button data-eor-filter="${k}" aria-pressed="${filter === k}">${k ? `<i style="background:${color(names[k])}"></i>${names[k]}` : 'All colors'}</button>`).join('')}</div>
+      <span class="eor-count"></span>
+    </div>
+    <div class="eor-results"></div>
+    <div class="eor-notes">
+      <p><b>Field share</b> uses all ${count(event.entrants)} final standings. Five entries had no list and two had empty lists. The GGG entry listed its three Legends in the main deck.</p>
+      <p><b>Win rate</b> is total match wins divided by wins plus losses across the combo, including playoffs. Records show wins–losses–draws. Small groups can have extreme rates.</p>
+      <p><b>Best performer</b> opens the highest finisher for each combination. The repeated color comes first, so GRR appears as RRG.</p>
+      <p>${ext(event.url, 'Melee standings')} · ${ext('https://fixerstats.com/tournaments/465376/', 'Fixer Stats')} · ${ext('https://nightcitytracker.com/en/eor/chicago-2026', 'Night City Tracker')} · Results saved Dec 14, 2026</p>
+    </div>`;
+    loadArt(host.querySelector('.eor-feature'));
+    renderTable();
+    if (lastViewed) {
+      host.querySelector(`.eor-performer[href="#chicago/${lastViewed}"]`)?.focus({ preventScroll: true });
+      window.scrollTo(0, scrollTop);
+      lastViewed = '';
+    }
+  }
+  function renderList(row) {
+    const plan = getPlan(), existing = saved(row), inPlan = planned(row);
+    // Preview the same plan we would get after adding this list, including any saved edits.
+    const short = inPlan ? 0 : getPlan(existing || row).missingCopies - plan.missingCopies;
+    const groups = { Legends: [], Units: [], Programs: [], Gear: [], Sideboard: [] };
+    const labels = { Legend: 'Legends', Unit: 'Units', Program: 'Programs', Gear: 'Gear' };
+    for (const [zone, map] of [['main', row.cards], ['side', row.sideboard]]) {
+      for (const [id, q] of Object.entries(map)) {
+        const c = card(id);
+        groups[zone === 'side' ? 'Sideboard' : labels[c.type]].push({ c, q });
+      }
+    }
+    const sections = Object.entries(groups).filter(([, items]) => items.length).map(([name, items]) => {
+      items.sort((a, b) => a.c.cost - b.c.cost || a.c.displayName.localeCompare(b.c.displayName));
+      return `<section class="eor-zone"><h2>${name} <span>${items.reduce((n, item) => n + item.q, 0)}</span></h2><div class="eor-grid">
+        ${items.map(({ c, q }) => `<button class="eor-tile" data-preview-card="${c.id}" data-eor-zoom="${c.id}" aria-label="Enlarge ${esc(c.displayName)}, ${q} copies">
+          ${imageTag(c.id, c.displayName)}<b>×${q}</b><span>${esc(c.displayName)}</span></button>`).join('')}
+      </div></section>`;
+    }).join('');
+    host.innerHTML = `<div class="eor-back"><a href="#chicago">← All results</a>${ext(original(row), 'Original on Melee')}</div>
+      <header class="eor-head"><div><p class="eyebrow">CHICAGO &nbsp; / &nbsp; #${row.rank} &nbsp; / &nbsp; ${row.record} W–L–D</p>
+        <h1>${esc(row.player)} ${colors(row.combo)}</h1>
+        <p>3 Legends · ${total(row.cards) - 3} main deck · ${total(row.sideboard)} sideboard</p></div>
+        <div class="eor-actions">${inPlan ? '' : `<button class="button yellow" data-eor-add="${row.combo}">${existing ? 'Add saved deck to plan' : '+ Add to builder &amp; plan'}</button>`}
+          ${existing ? `<button class="button ghost" data-action="open-deck" data-id="${esc(existing.id)}">Open saved deck</button>` : ''}${planButton(plan)}</div>
+      </header>
+      <div class="eor-status">
+        <div role="status">${inPlan
+          ? '<b>✓ In Build plans</b> Your saved copy is selected. Changes in the builder stay on that copy.'
+          : `<b>${short} additional ${short === 1 ? 'copy' : 'copies'} needed</b> with ${plan.collections.length} selected ${plan.collections.length === 1 ? 'collection' : 'collections'}. ${existing ? 'The plan uses your saved edits. ' : ''}${plan.includeSideboards ? 'Includes the sideboard.' : 'Sideboards are off in Build plans.'}`}
+        </div>
+        ${sharingOption(plan, 'regional-share-cards')}
+      </div>
+      <div class="eor-zones">${sections}</div>
+      <a href="#chicago" class="eor-return">← All results</a>`;
+    loadArt(host);
+  }
+  function render() {
+    const combo = location.hash.split('/')[1];
+    const row = rows.find(r => r.combo === combo && location.hash.startsWith('#chicago/'));
+    if (row) {
+      const opening = !host.querySelector('.eor-zones');
+      renderList(row);
+      if (opening) window.scrollTo(0, 0);
+    } else renderSummary();
+  }
+  host.addEventListener('click', e => {
+    const link = e.target.closest('a[href^="#chicago/"]');
+    if (link) { lastViewed = link.hash.split('/')[1]; scrollTop = window.scrollY; }
+    const button = e.target.closest('button');
+    if (!button) return;
+    const data = button.dataset;
+    if (data.eorSort) {
+      direction = sort === data.eorSort ? -direction : ['combo', 'rank'].includes(data.eorSort) ? 1 : -1;
+      sort = data.eorSort;
+      renderTable();
+      host.querySelector(`[data-eor-sort="${sort}"]`).focus({ preventScroll: true });
+    } else if (data.eorFilter != null) {
+      filter = data.eorFilter;
+      host.querySelectorAll('[data-eor-filter]').forEach(b => b.setAttribute('aria-pressed', b.dataset.eorFilter === filter));
+      renderTable();
+    } else if (data.eorExport != null) exportSheet();
+    else if (data.eorAdd) addList(rows.find(r => r.combo === data.eorAdd));
+    else if (data.eorPlan != null) { switchTab('plans'); window.scrollTo(0, 0); }
+    else if (data.eorZoom) {
+      const c = card(data.eorZoom), dialog = document.createElement('dialog');
+      dialog.className = 'eor-zoom';
+      dialog.setAttribute('aria-label', c.displayName);
+      dialog.innerHTML = `<button aria-label="Close enlarged card">${imageTag(c.id, c.displayName)}<span>×</span></button>`;
+      document.body.append(dialog);
+      loadArt(dialog);
+      dialog.onclick = () => dialog.close();
+      dialog.onclose = () => dialog.remove();
+      dialog.showModal();
+    }
+  });
+  return { render, clear() { host.replaceChildren(); lastViewed = ''; } };
+}
+
 
 
 const $ = (s, scope = document) => scope.querySelector(s);
@@ -697,7 +1121,7 @@ function setupCardPreview() {
   });
   document.addEventListener('pointerout', e => { if (!e.relatedTarget) hideCardPreview(); });
   document.addEventListener('focusin', e => {
-    if (e.target.matches('[data-action="detail"]:focus-visible')) schedule(e.target.closest('[data-preview-card]'));
+    if (e.target.matches('[data-action="detail"]:focus-visible, [data-eor-zoom]:focus-visible')) schedule(e.target.closest('[data-preview-card]'));
     else hideCardPreview();
   });
   document.addEventListener('focusout', hideCardPreview);
@@ -708,6 +1132,10 @@ function setupCardPreview() {
 }
 const freshFilters = () => ({ search: '', ownership: 'all', colors: [], type: '', rarity: '', tag: '', keyword: '', set: '', costMin: '', costMax: '', ramMin: '', ramMax: '', sellable: false, compatible: false, inDeck: false, sort: 'name', source: '' });
 let filters = freshFilters();
+const eventView = createRegionalView(chicago, {
+  getState: () => state, card: id => byId.get(id), esc, color, notify, download,
+  getPlan: buildPlanData, sharingOption, switchTab: setTab, addList: addRegionalList
+});
 const active = () => state.decks.find(d => d.id === state.activeDeck) || state.decks[0];
 const editing = () => state.collections.find(c => c.id === state.activeCollection) || state.collections[0];
 const deckPool = (deck = active()) => combineCollections(state.collections, deck.collectionIds);
@@ -717,6 +1145,7 @@ const copyTotal = map => Object.values(map).reduce((sum, q) => sum + q, 0);
 function refreshWorkspace() {
   persist(); updateCounts(); renderDeck(); renderCatalog();
   if (tab === 'decks') renderSavedDecks();
+  if (tab === 'plans') renderBuildPlans();
 }
 function renderCollections() {
   const selected = active().collectionIds;
@@ -755,6 +1184,7 @@ function deleteCollection() {
   $('#confirm-delete-collection').onclick = () => {
     state.collections = state.collections.filter(item => item.id !== c.id);
     state.activeCollection = state.collections[0].id;
+    state.planCollectionIds = state.planCollectionIds.filter(id => id !== c.id);
     for (const d of state.decks) {
       d.collectionIds = d.collectionIds.filter(id => id !== c.id);
       for (const [id, assignment] of Object.entries(d.assignments)) if (Object.hasOwn(assignment, c.id)) delete d.assignments[id];
@@ -770,7 +1200,7 @@ function sourceLabels(row) {
   return pieces.join('');
 }
 function openAssignments(id, returnToSources = false, sourceFilter = '') {
-  const c = byId.get(id), d = active(), row = allocateDeck(d, state.collections).rows[id];
+  const c = byId.get(id), d = active(), row = allocateDeck({ ...d, cards: deckCopies(d) }, state.collections).rows[id];
   if (!c || !row) return;
   const sourceIds = d.collectionIds;
   modal(`Assign copies: ${c.displayName}`, `<p>This deck needs <strong>${row.required}</strong>. Enter how many copies to use from each selected collection. Unassigned copies stay visible until you assign them. Auto uses sources from top to bottom.</p><div class="assignment-fields">${sourceIds.map(sourceId => `<label class="assignment-field"><span>${esc(collectionName(sourceId))}<small>${state.collections.find(item => item.id === sourceId).cards[id] || 0} available</small></span><input type="number" data-assign-source="${esc(sourceId)}" aria-label="Copies from ${esc(collectionName(sourceId))}" min="0" max="${Math.min(row.required, state.collections.find(item => item.id === sourceId).cards[id] || 0)}" value="${row.supplied[sourceId] || 0}"></label>`).join('') || '<p class="inline-note">Select a collection in Deck sources first.</p>'}</div><p id="assignment-total" class="inline-note"></p><p id="assignment-error" class="error-note" role="alert" hidden></p>`, '<button class="button ghost" id="cancel-assignment">Cancel</button><button class="button ghost" id="auto-assignment">Use auto</button><button class="button yellow" id="save-assignment">Save assignment</button>');
@@ -794,7 +1224,7 @@ function openAssignments(id, returnToSources = false, sourceFilter = '') {
   };
 }
 function openDeckSources(filter = '') {
-  const d = active(), allocation = allocateDeck(d, state.collections), rows = deckStats(d, cards, deckPool()).rows;
+  const d = active(), allocation = allocateDeck({ ...d, cards: deckCopies(d) }, state.collections), rows = deckStats(d, cards, deckPool()).supplyRows;
   const selectedId = filter.startsWith('source:') ? filter.slice(7) : null;
   const shown = rows.filter(({ card }) => {
     const r = allocation.rows[card.id];
@@ -827,23 +1257,38 @@ function updateCounts() {
   const owned = editing().cards;
   $('#collection-badge').textContent = copyTotal(all);
   $('#decks-badge').textContent = state.decks.length;
-  $('#onboarding').hidden = Boolean(copyTotal(all) || state.dismissed);
+  $('#plan-badge').textContent = state.planDeckIds.length;
+  $('#onboarding').hidden = tab === 'regional' || tab === 'plans' || Boolean(copyTotal(all) || state.dismissed);
   if (tab === 'collection') $('#page-description').textContent = `${editing().name}: ${copyTotal(owned)} copies / ${Object.values(owned).filter(q => q > 0).length} unique cards. Other collections stay separate.`;
   renderCollections();
 }
-function setTab(next) {
+function setTab(next, fromLink = false) {
+  hideCardPreview();
+  if (!fromLink && location.hash.startsWith('#chicago')) {
+    try { history.replaceState(null, '', location.href.split('#')[0]); }
+    catch { location.hash = ''; }
+  }
+  if (next !== 'regional') eventView.clear();
+  if (tab !== next) window.scrollTo(0, 0);
   tab = next;
   document.body.classList.remove('mobile-deck-open');
   $('#mobile-deck').setAttribute('aria-expanded', 'false');
   $('#mobile-deck-label').textContent = 'View deck';
   $$('.nav [data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
   document.body.classList.toggle('collection-mode', tab === 'collection');
-  $('#workbench').hidden = tab === 'decks';
+  $('#workbench').hidden = !['builder', 'collection'].includes(tab);
   $('#saved-decks').hidden = tab !== 'decks';
-  $('#page-title').innerHTML = tab === 'collection' ? 'My collections<span>.</span>' : tab === 'decks' ? 'Saved decks<span>.</span>' : 'Build your next deck<span>.</span>';
-  $('#page-description').textContent = tab === 'decks' ? 'Every deck saves automatically as you build.' : 'Your collection, the full card pool, and your next winning deck.';
+  $('#build-plans').hidden = tab !== 'plans';
+  $('#regional').hidden = tab !== 'regional';
+  $('.workspace-title').hidden = tab === 'regional';
+  $('#collection-manager').hidden = $('#workbench').hidden;
+  $('#workspace-actions').hidden = $('#workbench').hidden;
+  $('#page-title').innerHTML = tab === 'collection' ? 'My collections<span>.</span>' : tab === 'decks' ? 'Saved decks<span>.</span>' : tab === 'plans' ? 'Plan several builds<span>.</span>' : 'Build your next deck<span>.</span>';
+  $('#page-description').textContent = tab === 'decks' ? 'Every deck saves automatically as you build.' : tab === 'plans' ? 'Combine decks and collections to see the real shared shopping list.' : 'Your collection, the full card pool, and your next winning deck.';
   updateCounts();
   if (tab === 'decks') renderSavedDecks();
+  else if (tab === 'plans') renderBuildPlans();
+  else if (tab === 'regional') eventView.render();
   else renderCatalog();
 }
 function fillSelect(id, values) { $(id).insertAdjacentHTML('beforeend', values.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('')); }
@@ -895,11 +1340,11 @@ function renderCatalog() {
   hideCardPreview();
   const owned = availableCards();
   const candidates = filters.source && tab !== 'collection' ? cards.filter(c => (state.collections.find(item => item.id === filters.source)?.cards[c.id] || 0) > 0) : cards;
-  const results = filterCards(candidates, filters, owned, active());
+  const results = filterCards(candidates, filters, owned, active()), currentCopies = deckCopies(active());
   $('#result-count').innerHTML = `<strong>${results.length}</strong> / ${cards.length} cards`;
   $('#card-grid').classList.toggle('list-mode', listView);
   $('#card-grid').innerHTML = results.slice(0, limit).map(c => {
-    const q = owned[c.id] || 0, d = active().cards[c.id] || 0;
+    const q = owned[c.id] || 0, d = currentCopies[c.id] || 0;
     return `<article class="card ${q ? '' : 'unowned'}" data-card="${c.id}" data-preview-card="${c.id}"><button class="card-image" data-action="detail" data-id="${c.id}" aria-label="View ${esc(c.displayName)}"><img src="${c.image}" alt="${esc(c.displayName)}" loading="lazy" width="536" height="750"><span class="card-flag ${q ? 'owned' : ''}">${q ? `${q} ${tab === 'collection' ? 'OWNED' : 'AVAILABLE'}` : 'NOT AVAILABLE'}</span>${d ? `<span class="card-flag in-deck">${d} IN DECK</span>` : ''}</button><div class="card-info"><button class="card-title" data-action="detail" data-id="${c.id}" title="${esc(c.displayName)}">${esc(c.name)}</button><span class="card-subname">${esc(c.subname || '')}</span><div class="card-meta">${ramBadge(c.color, c.ram)}<span class="card-type-label">${c.type.toUpperCase()}</span><span class="cost">${c.cost == null ? '-' : `€$ ${c.cost}`}</span></div></div><div class="card-collection-sources">${state.collections.filter(col => col.cards[c.id] > 0).slice(0, 3).map(col => `<span class="source-pill ${(tab === 'collection' ? col.id !== editing().id : !active().collectionIds.includes(col.id)) ? 'excluded' : ''}" title="${esc(col.name)} owns ${col.cards[c.id]}${active().collectionIds.includes(col.id) ? ' / selected deck source' : ' / not a selected deck source'}">${esc(col.name)}: ${col.cards[c.id]}</span>`).join('') || '<span class="no-owner">No tracked copies</span>'}</div><div class="card-controls">${ownedControls(c)}<button class="add-card" data-action="deck-plus" data-id="${c.id}" aria-label="Add ${esc(c.displayName)} to deck">＋ Deck</button></div></article>`;
   }).join('');
   $('#empty-results').hidden = results.length > 0;
@@ -912,36 +1357,39 @@ function updateOwnership(id, value) {
   persist(); updateCounts(); renderCatalog(); renderDeck();
   if ($('#modal [data-detail-id]')?.dataset.detailId === id) { const input = $('#modal [data-owned]'); if (input) input.value = q; if ($('#detail-collection-stock')) $('#detail-collection-stock').innerHTML = collectionStock(byId.get(id)); const minus = $('#modal [data-action="own-minus"]'); if (minus) minus.disabled = !q; }
 }
-function changeDeck(id, delta) {
-  const c = byId.get(id), d = active(), q = d.cards[id] || 0;
+function changeDeck(id, delta, side = false) {
+  const c = byId.get(id), d = active(), zone = side ? (d.sideboard ??= {}) : d.cards, q = zone[id] || 0;
   if (!c) return;
   if (delta > 0) {
-    if (q >= (c.type === 'Legend' ? 1 : 3)) return notify(c.type === 'Legend' ? 'This Legend is already in your deck.' : 'Maximum 3 copies of a card per deck.');
+    if (side && (c.type === 'Legend' || copyTotal(zone) >= 7)) return notify('Sideboards hold up to seven non-Legend cards.');
+    if ((deckCopies(d)[id] || 0) >= (c.type === 'Legend' ? 1 : 3)) return notify(c.type === 'Legend' ? 'This Legend is already in your deck.' : 'Maximum 3 copies of a card per deck.');
     if (c.type === 'Legend' && deckStats(d, cards).legendCount >= 3) return notify('Remove a Legend before adding another (3 maximum).');
-    if (c.type !== 'Legend' && deckStats(d, cards).count >= 50) return notify('Draw deck has reached 50 cards. Remove a card first.');
+    if (!side && c.type !== 'Legend' && deckStats(d, cards).count >= 50) return notify('Draw deck has reached 50 cards. Remove a card first.');
   }
   const next = Math.max(0, q + delta);
   delete d.assignments[id];
-  if (next) d.cards[id] = next; else delete d.cards[id];
+  if (next) zone[id] = next; else delete zone[id];
   persist(); renderCatalog(); renderDeck();
   if (delta > 0) notify(`Added ${c.displayName}`);
 }
-function deckCardRow(c, q, sourceRow, owned) {
+function deckCardRow(c, q, sourceRow, owned, side = false) {
   const legend = c.type === 'Legend', max = legend ? 1 : 3;
+  const remaining = Math.max(0, (owned[c.id] || 0) - (side ? active().cards[c.id] || 0 : 0));
+  const split = (active().sideboard?.[c.id] || 0) > 0 && active().cards[c.id] > 0;
   return `<div class="deck-card ${legend ? 'deck-legend' : ''}" data-deck-card="${c.id}"><div class="deck-row" data-preview-card="${c.id}">
     <img class="deck-row-art" src="${esc(c.image)}" alt="" aria-hidden="true" draggable="false" loading="lazy">
     <span class="row-cost" title="Cost: ${c.cost ?? 'unpublished'}">${c.cost ?? '&ndash;'}</span>
     ${ramBadge(c.color, c.ram, 'row-ram')}
     <button class="row-name" data-action="detail" data-id="${c.id}" title="${esc(c.displayName)}">${esc(c.displayName)}</button>
-    ${q > (owned[c.id] || 0) ? `<span class="missing-indicator" title="Copies missing from selected collections">-${q - (owned[c.id] || 0)}</span>` : ''}
-    <button class="step ${legend ? 'legend-remove' : ''}" data-action="deck-minus" data-id="${c.id}" aria-label="Remove ${esc(c.displayName)} from deck">${legend ? '&times;' : '&minus;'}</button>
+    ${q > remaining ? `<span class="missing-indicator" title="Copies missing from selected collections">-${q - remaining}</span>` : ''}
+    <button class="step ${legend ? 'legend-remove' : ''}" data-action="deck-minus" data-side="${side}" data-id="${c.id}" aria-label="Remove ${esc(c.displayName)} from ${side ? 'sideboard' : 'deck'}">${legend ? '&times;' : '&minus;'}</button>
     <span class="row-quantity">${q}</span>
-    <button class="step" data-action="deck-plus" data-id="${c.id}" aria-label="Add ${esc(c.displayName)} to deck" ${q >= max ? 'disabled' : ''}>+</button>
-  </div><button class="deck-copy-sources" data-action="assign-source" data-id="${c.id}" aria-label="Assign sources for ${esc(c.displayName)}">${sourceLabels(sourceRow)}<span class="assign-hint">Edit</span></button></div>`;
+    <button class="step" data-action="deck-plus" data-side="${side}" data-id="${c.id}" aria-label="Add ${esc(c.displayName)} to ${side ? 'sideboard' : 'deck'}" ${sourceRow.required >= max || (side && copyTotal(active().sideboard) >= 7) ? 'disabled' : ''}>+</button>
+  </div><button class="deck-copy-sources" data-action="assign-source" data-id="${c.id}" aria-label="Assign sources for ${esc(c.displayName)}">${split ? '<span class="inline-note">Both zones</span>' : ''}${sourceLabels(sourceRow)}<span class="assign-hint">Edit</span></button></div>`;
 }
 function renderDeck() {
   hideCardPreview();
-  const d = active(), owned = deckPool(), s = deckStats(d, cards, owned), supply = allocateDeck(d, state.collections);
+  const d = active(), owned = deckPool(), s = deckStats(d, cards, owned), supply = allocateDeck({ ...d, cards: deckCopies(d) }, state.collections);
   renderCollections();
   $('#mobile-deck-count').textContent = s.count + s.legendCount;
   $('#deck-select').innerHTML = state.decks.map(deck => `<option value="${esc(deck.id)}" ${deck.id === d.id ? 'selected' : ''}>${esc(deck.name)}</option>`).join('');
@@ -953,9 +1401,13 @@ function renderDeck() {
     if (!rows.length) continue;
     groups += `<div class="deck-group"><h3>${type.toUpperCase()}${type === 'Gear' ? '' : 'S'}<span>${rows.reduce((n, r) => n + r.quantity, 0)}</span></h3>${rows.map(({ card: c, quantity: q }) => deckCardRow(c, q, supply.rows[c.id], owned)).join('')}</div>`;
   }
+  if (d.sideboard) {
+    const sideRows = Object.entries(d.sideboard).filter(([, q]) => q > 0);
+    groups += `<div class="deck-group"><h3>SIDEBOARD<span>${copyTotal(d.sideboard)} / 7</span></h3>${sideRows.map(([id, q]) => deckCardRow(byId.get(id), q, supply.rows[id], owned, true)).join('')}<button class="text-button" data-action="edit-sideboard">Edit sideboard</button></div>`;
+  }
   const peak = Math.max(1, ...s.curve.map(c => c.quantity));
   $('#deck-content').innerHTML = `
-    <div class="deck-progress"><span><b>${s.count}</b> / 40-50 cards</span><small>${s.legendCount}/3 Legends</small></div>
+    <div class="deck-progress"><span><b>${s.count}</b> / 40-50 cards</span><small>${s.legendCount}/3 Legends${d.sideboard ? ` · ${copyTotal(d.sideboard)} side` : ''}</small></div>
     <div class="progress-track"><span style="width:${Math.min(100, s.count / 40 * 100)}%"></span></div>
     <div class="deck-supply-summary"><div class="supply-heading"><span>COLLECTIONS USED</span><button class="text-button" data-action="deck-sources">Sources &amp; copies</button></div><div class="source-summary">${d.collectionIds.map(id => `<span class="source-pill">${esc(collectionName(id))}: ${supply.totals[id] || 0}</span>`).join('') || '<span class="inline-note">Select a collection under Deck sources.</span>'}</div>${supply.unassigned ? `<button class="text-button unassigned-note" data-action="deck-sources">${supply.unassigned} available copies still unassigned</button>` : ''}</div>
     <div class="section-heading">LEGENDS<span>YOUR CREW'S RAM</span></div><div class="legend-slots">${slots.join('')}</div>
@@ -981,9 +1433,17 @@ function openImport(target = 'collection', text = '') {
   if (collection) $('#import-collection-target').onchange = e => { $('#import-new-name-field').hidden = e.target.value !== '__new__'; };
   let parsed;
   const preview = () => {
-    parsed = parseList($('#import-text').value, cards);
+    const raw = $('#import-text').value;
+    const parts = collection ? [raw] : raw.split(/^\s*sideboard\s*:?\s*$/im);
+    parsed = parseList(parts[0], cards);
+    if (parts.length > 1) {
+      const side = parseList(parts.slice(1).join('\n'), cards);
+      parsed.sideboard = side.quantities; parsed.count += side.count;
+      parsed.errors.push(...side.errors);
+      if (side.count > 7 || side.matched.some(r => r.card.type === 'Legend')) parsed.errors.push({line: 'SB', text: 'Sideboard', message: 'Choose up to seven non-Legend cards.'});
+    }
     const node = $('#import-preview'); node.hidden = !$('#import-text').value.trim();
-    node.innerHTML = `<div class="preview-summary">${parsed.count} copies · ${Object.keys(parsed.quantities).length} cards matched${parsed.errors.length ? ` · ${parsed.errors.length} problem lines` : ''}</div>${parsed.errors.map(e => `<div class="error-row">Line ${e.line}: ${esc(e.text)}<br>${esc(e.message)}</div>`).join('')}${Object.entries(parsed.quantities).map(([id, q]) => `<div class="preview-row"><span>${esc(byId.get(id).displayName)}</span><strong>×${q}</strong></div>`).join('')}`;
+    node.innerHTML = `<div class="preview-summary">${parsed.count} copies · ${Object.keys(deckCopies({ cards: parsed.quantities, sideboard: parsed.sideboard })).length} cards matched${parsed.sideboard ? ` · ${copyTotal(parsed.sideboard)} in sideboard` : ''}${parsed.errors.length ? ` · ${parsed.errors.length} problem lines` : ''}</div>${parsed.errors.map(e => `<div class="error-row">Line ${e.line}: ${esc(e.text)}<br>${esc(e.message)}</div>`).join('')}${Object.entries(deckCopies({ cards: parsed.quantities, sideboard: parsed.sideboard })).map(([id, q]) => `<div class="preview-row"><span>${esc(byId.get(id).displayName)}</span><strong>×${q}</strong></div>`).join('')}`;
     $('#apply-import').disabled = !parsed.count || parsed.errors.length > 0;
     $('#apply-import').textContent = parsed.errors.length ? 'Fix problem lines to import' : `Import ${parsed.count} copies`;
   };
@@ -1011,7 +1471,11 @@ function openImport(target = 'collection', text = '') {
       destination.cards = next;
       if (isNew) { state.collections.push(destination); active().collectionIds.push(destination.id); }
       state.activeCollection = destination.id;
-    } else { active().cards = { ...parsed.quantities }; active().assignments = {}; }
+    } else {
+      active().cards = { ...parsed.quantities }; active().assignments = {};
+      delete active().listId; delete active().sideboard;
+      if (parsed.sideboard) active().sideboard = { ...parsed.sideboard };
+    }
     persist(); updateCounts(); renderCatalog(); renderDeck(); if (tab === 'decks') renderSavedDecks(); $('#modal').close(); notify(`Imported ${parsed.count} copies into ${collection ? editing().name : 'the current deck'}.`);
   };
   preview();
@@ -1023,7 +1487,7 @@ function download(name, text, type = 'text/plain') {
 const safeName = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'deck';
 function openExport(target = 'deck') {
   const isDeck = target === 'deck';
-  const text = exportList(isDeck ? active().cards : editing().cards, cards);
+  const text = exportList(isDeck ? active().cards : editing().cards, cards) + (isDeck && copyTotal(active().sideboard || {}) ? '\n\nSideboard\n' + exportList(active().sideboard, cards) : '');
   modal(isDeck ? 'Export your deck' : `Export: ${editing().name}`, `<p>Standard quantity-and-name format. Copy the list or download it as a text file.</p><textarea id="export-text" rows="13" readonly aria-label="Exported card list">${esc(text)}</textarea>`, '<button class="button ghost" data-close>Close</button><button class="button ghost" id="copy-export">Copy list</button><button class="button yellow" id="download-export">↓ Download .txt</button>');
   $('#copy-export').onclick = async () => {
     try { await navigator.clipboard.writeText(text); notify('Card list copied.'); } catch { $('#export-text').focus(); $('#export-text').select(); notify('Text selected. Press Ctrl+C to copy.'); }
@@ -1064,9 +1528,9 @@ function renameDeck(isNew = false) {
   modal(isNew ? 'Create a deck' : 'Rename deck', `<label class="field">Deck name<input class="rename-input" id="deck-name" maxlength="100" value="${esc(isNew ? '' : active().name)}" placeholder="Enter a deck name"></label>`, '<button class="button ghost" data-close>Cancel</button><button class="button yellow" id="save-name">Save deck</button>');
   $('#save-name').onclick = () => {
     const name = $('#deck-name').value.trim(); if (!name) return $('#deck-name').focus();
-    if (isNew) { const d = { id: uuid(), name, cards: {}, collectionIds: [...active().collectionIds], assignments: {} }; state.decks.push(d); state.activeDeck = d.id; }
+    if (isNew) { const d = { id: uuid(), name, cards: {}, collectionIds: [...active().collectionIds], assignments: {} }; state.decks.push(d); state.activeDeck = d.id; if (tab === 'plans') state.planDeckIds.push(d.id); }
     else active().name = name;
-    persist(); updateCounts(); renderDeck(); renderCatalog(); if (tab === 'decks') renderSavedDecks(); $('#modal').close();
+    persist(); updateCounts(); renderDeck(); renderCatalog(); if (tab === 'decks') renderSavedDecks(); if (tab === 'plans') renderBuildPlans(); $('#modal').close();
   };
   $('#deck-name').onkeydown = e => {
     if (e.key === 'Enter') { e.preventDefault(); $('#save-name').click(); }
@@ -1077,22 +1541,106 @@ function duplicateDeck(id = active().id) {
   if (state.decks.length >= 200) return notify('Maximum 200 saved decks. Export a backup before removing old decks.');
   const original = state.decks.find(d => d.id === id); if (!original) return;
   const d = { id: uuid(), name: `${original.name.slice(0, 90)} (copy)`, cards: { ...original.cards }, collectionIds: [...original.collectionIds], assignments: Object.fromEntries(Object.entries(original.assignments).map(([id, map]) => [id, { ...map }])) };
-  state.decks.push(d); state.activeDeck = d.id; persist(); updateCounts(); renderCatalog(); renderDeck(); if (tab === 'decks') renderSavedDecks(); notify('Deck duplicated.');
+  if (original.sideboard) d.sideboard = { ...original.sideboard };
+  state.decks.push(d); if (tab === 'plans') state.planDeckIds.push(d.id); state.activeDeck = d.id; persist(); updateCounts(); renderCatalog(); renderDeck(); if (tab === 'decks') renderSavedDecks(); if (tab === 'plans') renderBuildPlans(); notify('Deck duplicated.');
 }
 function renderSavedDecks() {
   $('#saved-decks').innerHTML = `<div class="saved-decks-heading"><p>${state.decks.length} saved deck${state.decks.length === 1 ? '' : 's'} · Stored on this device</p><button class="button yellow" data-action="new">＋ New deck</button></div><div class="saved-deck-grid">${state.decks.map(d => {
     const s = deckStats(d, cards, deckPool(d));
-    return `<article class="saved-deck-card"><h2>${esc(d.name)}</h2><div class="source-summary saved-source-summary">${d.collectionIds.map(id => `<span class="source-pill">${esc(collectionName(id))}</span>`).join('') || '<span class="inline-note">No sources selected</span>'}</div><div class="saved-legends">${s.legends.map(r => `<img src="${r.card.image}" alt="${esc(r.card.displayName)}">`).join('') || '<span class="inline-note">No Legends selected yet.</span>'}</div><p>${s.count} draw cards · ${s.legendCount}/3 Legends<br>${s.issues.length ? `${s.issues.length} construction checks to resolve` : '✓ Construction checks passed'} · ${s.missing.reduce((n, r) => n + r.missing, 0)} missing copies</p><div class="actions"><button class="button yellow" data-action="open-deck" data-id="${d.id}">Open deck ↗</button><button class="button ghost" data-action="duplicate" data-id="${d.id}">Duplicate</button><button class="button ghost danger" data-action="delete" data-id="${d.id}">Delete</button></div></article>`;
+    return `<article class="saved-deck-card"><h2>${esc(d.name)}</h2><div class="source-summary saved-source-summary">${d.collectionIds.map(id => `<span class="source-pill">${esc(collectionName(id))}</span>`).join('') || '<span class="inline-note">No sources selected</span>'}</div><div class="saved-legends">${s.legends.map(r => `<img src="${r.card.image}" alt="${esc(r.card.displayName)}">`).join('') || '<span class="inline-note">No Legends selected yet.</span>'}</div><p>${s.count} draw cards · ${s.legendCount}/3 Legends${d.sideboard ? ` · ${copyTotal(d.sideboard)} side` : ''}<br>${s.issues.length ? `${s.issues.length} construction checks to resolve` : '✓ Construction checks passed'} · ${s.missing.reduce((n, r) => n + r.missing, 0)} missing copies</p><div class="actions"><button class="button yellow" data-action="open-deck" data-id="${d.id}">Open deck ↗</button><button class="button ghost" data-action="duplicate" data-id="${d.id}">Duplicate</button><button class="button ghost danger" data-action="delete" data-id="${d.id}">Delete</button></div></article>`;
   }).join('')}</div>`;
+}
+function addRegionalList(row) {
+  // A repeated selection reopens the saved copy without undoing local edits.
+  let deck = state.decks.find(d => d.listId === row.listId);
+  if (!deck) {
+    if (state.decks.length >= 200) return notify('You have 200 saved decks. Remove a deck before adding another.');
+    deck = {
+      id: uuid(), listId: row.listId, name: `Chicago #${row.rank} · ${row.combo} · ${row.player}`,
+      cards: { ...row.cards }, sideboard: { ...row.sideboard },
+      collectionIds: [...state.planCollectionIds], assignments: {}
+    };
+    state.decks.push(deck);
+    if (state.planDeckIds.length === 1 && state.decks.length === 2 && state.decks[0].name === 'Untitled deck' && !copyTotal(deckCopies(state.decks[0]))) state.planDeckIds = [];
+  }
+  state.activeDeck = deck.id;
+  if (!state.planDeckIds.includes(deck.id)) state.planDeckIds.push(deck.id);
+  persist(); updateCounts(); renderDeck();
+  eventView.render();
+  notify(`${deck.name} is active in the builder and included in Build plans.`);
+}
+function editSideboard() {
+  const deck = active();
+  modal('Edit sideboard', `<p>Enter up to seven cards, one quantity and name per line. Clear the list to plan for the main deck and Legends only.</p>
+    <textarea id="side-list" aria-label="Sideboard card list" rows="8">${esc(exportList(deck.sideboard || {}, cards))}</textarea><p id="side-error" role="alert"></p>`,
+    '<button class="button ghost" data-close>Cancel</button><button class="button yellow" id="side-save">Save sideboard</button>');
+  $('#side-save').onclick = () => {
+    const parsed = parseList($('#side-list').value, cards);
+    const problem = parsed.matched.find(({ card }) => card.type === 'Legend' || (deck.cards[card.id] || 0) + parsed.quantities[card.id] > 3);
+    const error = parsed.errors.length ? `Line ${parsed.errors[0].line} · ${parsed.errors[0].message}` :
+      parsed.count > 7 ? 'The sideboard can hold up to seven cards.' :
+      problem ? `Check ${problem.card.displayName}. Use non-Legends and at most three copies across both sections.` : '';
+    if (error) { $('#side-error').textContent = error; return; }
+    for (const id of new Set([...Object.keys(deck.sideboard || {}), ...Object.keys(parsed.quantities)])) {
+      if (deck.sideboard?.[id] !== parsed.quantities[id]) delete deck.assignments[id];
+    }
+    deck.sideboard = parsed.quantities;
+    $('#modal').close(); refreshWorkspace();
+  };
+}
+function buildPlanData(candidate) {
+  const decks = state.planDeckIds.map(id => state.decks.find(d => d.id === id)).filter(Boolean);
+  const collections = state.planCollectionIds.map(id => state.collections.find(c => c.id === id)).filter(Boolean);
+  // An unsaved event list has no ID. Saved deck IDs are always nonempty.
+  if (candidate && !decks.some(d => d.id === candidate.id)) decks.push({ ...candidate, id: candidate.id ?? '' });
+  return calculateBuildPlan(decks, collections, byId, {
+    shareCards: state.planShareCards, includeSideboards: state.planSideboards
+  });
+}
+function sharingOption(plan, id) {
+  return `<div class="plan-sharing">
+    <label><input type="checkbox" id="${id}" data-plan-sharing aria-describedby="${id}-hint" ${plan.shareCards ? 'checked' : ''}> Share cards across decks</label>
+    <small id="${id}-hint">${plan.shareCards
+      ? 'Move cards between decks. Count the most copies any one deck needs.'
+      : 'Keep all decks assembled at once. Each deck needs its own copies.'}</small>
+  </div>`;
+}
+function renderBuildPlans() {
+  const plan = buildPlanData();
+  const rows = plan.rows.map(r => {
+    const demand = plan.decks.filter(d => r.perDeck[d.id]).map(d => `<span>${esc(d.name)} <b>&times;${r.perDeck[d.id]}</b></span>`).join('');
+    const sources = plan.collections.map(c => {
+      const q = r.stock[c.id] || 0, extra = Math.max(0, q - (r.card.type === 'Legend' ? 1 : 3));
+      return `<span class="plan-stock-pill">${esc(c.name)} <b>${q}</b>${extra ? `<em>+${extra} extra</em>` : ''}</span>`;
+    }).join('') || '<span class="inline-note">No collections selected</span>';
+    return `<article class="plan-card-row ${r.missing ? 'has-shortage' : ''}"><div class="plan-card-name"><strong>${esc(r.card.displayName)}</strong><small>${esc(r.card.type)} / ${r.required} needed${r.separate > r.required ? ` <em class="plan-shared-count">${r.separate} if kept separate</em>` : ''}</small><small>${demand}</small></div><div class="plan-card-stock">${sources}</div><div class="plan-card-total"><span>${r.available} available</span>${r.missing ? `<b class="plan-missing">Need ${r.missing} more</b>` : `<b class="plan-covered">Covered</b>`}${r.extra ? `<small>${r.extra} copies beyond a single-deck limit</small>` : ''}</div></article>`;
+  }).join('');
+  const missingText = tcgplayerMassEntryList(plan.missing);
+  $('#build-plans').innerHTML = `<div class="build-plan-grid"><aside class="build-plan-controls"><section class="plan-control-card"><div class="plan-section-heading"><div><span class="eyebrow">CURRENT BUILD</span><h2>Decks in this plan</h2></div><button id="plan-new-deck" class="button yellow small">+ New deck</button></div>
+    ${sharingOption(plan, 'plan-share-cards')}
+    ${state.decks.some(d => d.sideboard) ? `<label class="plan-sideboard-option"><input type="checkbox" id="plan-sideboards" ${plan.includeSideboards ? 'checked' : ''}> Include sideboards in totals and shopping list</label>` : ''}<div class="plan-choice-list">${state.decks.map(d => {
+    const stats = deckStats(d, cards, deckPool(d)), checked = state.planDeckIds.includes(d.id);
+    return `<div class="plan-choice"><label><input type="checkbox" data-plan-deck="${esc(d.id)}" ${checked ? 'checked' : ''}><span><strong>${esc(d.name)}</strong><small>${stats.count} cards · ${stats.legendCount}/3 Legends${d.sideboard ? ` · ${copyTotal(d.sideboard)} side` : ''}</small></span></label><button class="text-button" data-action="open-deck" data-id="${esc(d.id)}">Open</button></div>`;
+  }).join('')}</div></section><section class="plan-control-card"><div class="plan-section-heading"><div><span class="eyebrow">SHARED CARD POOL</span><h2>Collections</h2></div></div><p class="plan-help">The plan uses all copies in the checked collections. Your inventory stays unchanged.</p><div class="plan-choice-list">${state.collections.map(c => `<label class="plan-collection-choice"><input type="checkbox" data-plan-collection="${esc(c.id)}" ${state.planCollectionIds.includes(c.id) ? 'checked' : ''}><span><strong>${esc(c.name)}</strong><small>${copyTotal(c.cards)} copies tracked</small></span></label>`).join('')}</div></section></aside><section class="build-plan-report"><div class="plan-summary-cards"><div><small>DECKS</small><strong>${plan.decks.length}</strong></div><div class="${plan.missingCopies ? 'shortage-summary' : ''}"><small>MISSING COPIES</small><strong>${plan.missingCopies}</strong></div><div><small>COPIES NEEDED</small><strong>${plan.requiredCopies}</strong>${plan.separateCopies > plan.requiredCopies ? `<small class="plan-shared-count">${plan.separateCopies} if kept separate</small>` : ''}</div><div><small>EXTRA OVER ONE-DECK LIMIT</small><strong>${plan.extraCopies}</strong></div></div><div class="plan-report-heading"><div><span class="eyebrow">COMBINED INVENTORY</span><h2>Cards these decks need</h2></div>${plan.missingCopies ? `<a class="button yellow" id="plan-copy-tcg" href="https://www.tcgplayer.com/massentry?productline=Cyberpunk%20TCG" target="_blank" rel="noopener noreferrer">Copy missing &amp; open TCGplayer</a>` : ''}</div>${plan.missingCopies ? `<p class="plan-help">The shopping list includes Legends and main decks${plan.includeSideboards && plan.decks.some(d => d.sideboard) ? ', plus sideboards' : ''}. ${plan.shareCards ? 'Overlapping cards use the highest count in one deck.' : 'Copies are added across all selected decks.'}</p><details class="plan-list-fallback"><summary>View or copy the TCGplayer list</summary><textarea id="plan-tcg-list" rows="8" readonly aria-label="Combined missing cards for TCGplayer">${esc(missingText)}</textarea></details>` : ''}<div class="plan-card-list">${rows || `<div class="plan-empty">${plan.decks.length ? 'No cards in the selected decks yet. Open a deck and add cards to start planning.' : 'Select one or more decks to see a combined build plan.'}</div>`}</div></section></div>`;
+  $('#plan-new-deck').onclick = () => renameDeck(true);
+  $('#plan-copy-tcg')?.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(missingText); notify('Combined missing-card list copied. Paste it into Cyberpunk TCG Mass Entry.'); }
+    catch { const field = $('#plan-tcg-list'); field.closest('details').open = true; field.focus(); field.select(); notify('List selected. Press Ctrl+C, then paste it into Cyberpunk TCG Mass Entry.'); }
+  });
 }
 function deleteDeck(id) {
   const d = state.decks.find(d => d.id === id); if (!d) return;
   modal('Delete this deck?', `<p>Delete <strong>${esc(d.name)}</strong>? Export a backup first if you want to keep it. Your collection quantities will remain available.</p>`, '<button class="button ghost" data-close>Keep deck</button><button class="button ghost danger" id="confirm-delete">Delete deck</button>');
   $('#confirm-delete').onclick = () => {
     state.decks = state.decks.filter(d => d.id !== id);
-    if (!state.decks.length) state.decks.push({ id: uuid(), name: 'Untitled deck', cards: {}, collectionIds: state.collections.map(c => c.id), assignments: {} });
+    state.planDeckIds = state.planDeckIds.filter(deckId => deckId !== id);
+    if (!state.decks.length) {
+      const replacement = { id: uuid(), name: 'Untitled deck', cards: {}, collectionIds: state.collections.map(c => c.id), assignments: {} };
+      state.decks.push(replacement);
+      if (tab === 'plans') state.planDeckIds.push(replacement.id);
+    }
     if (state.activeDeck === id) state.activeDeck = state.decks[0].id;
-    persist(); updateCounts(); renderDeck(); renderCatalog(); renderSavedDecks(); $('#modal').close(); notify('Deck deleted.');
+    persist(); updateCounts(); renderDeck(); renderCatalog(); renderSavedDecks(); if (tab === 'plans') renderBuildPlans(); $('#modal').close(); notify('Deck deleted.');
   };
 }
 function showSources() {
@@ -1126,16 +1674,40 @@ function bindActions() {
     if (action === 'detail') detail(id);
     if (action === 'own-plus') updateOwnership(id, (editing().cards[id] || 0) + 1);
     if (action === 'own-minus') updateOwnership(id, (editing().cards[id] || 0) - 1);
-    if (action === 'deck-plus') changeDeck(id, 1);
-    if (action === 'deck-minus') changeDeck(id, -1);
+    if (action === 'deck-plus') changeDeck(id, 1, button.dataset.side === 'true');
+    if (action === 'deck-minus') changeDeck(id, -1, button.dataset.side === 'true');
+    if (action === 'edit-sideboard') editSideboard();
     if (action === 'missing') showMissing();
     if (action === 'new') renameDeck(true);
     if (action === 'duplicate') duplicateDeck(id);
     if (action === 'delete') deleteDeck(id);
-    if (action === 'open-deck') { state.activeDeck = id; persist(); renderDeck(); setTab('builder'); }
+    if (action === 'open-deck') { state.activeDeck = id; persist(); renderDeck(); setTab('builder'); $('#deck-panel').scrollTop = 0; }
     if (action === 'find-legends') { resetFilters(); filters.type = 'Legend'; $('#filter-type').value = 'Legend'; renderCatalog(); if (innerWidth < 720) $('.catalog').scrollIntoView({ behavior: 'smooth' }); }
   });
   document.addEventListener('change', e => {
+    if (e.target.matches('[data-plan-sharing]')) {
+      const id = e.target.id;
+      state.planShareCards = e.target.checked;
+      persist();
+      if (tab === 'regional') eventView.render();
+      else renderBuildPlans();
+      document.getElementById(id)?.focus({ preventScroll: true });
+      return;
+    }
+    if (e.target.id === 'plan-sideboards') {
+      state.planSideboards = e.target.checked;
+      persist(); renderBuildPlans(); $('#plan-sideboards').focus({ preventScroll: true }); return;
+    }
+    if (e.target.matches('[data-plan-deck]')) {
+      const id = e.target.dataset.planDeck;
+      state.planDeckIds = e.target.checked ? [...new Set([...state.planDeckIds, id])] : state.planDeckIds.filter(value => value !== id);
+      persist(); updateCounts(); renderBuildPlans(); return;
+    }
+    if (e.target.matches('[data-plan-collection]')) {
+      const id = e.target.dataset.planCollection;
+      state.planCollectionIds = e.target.checked ? [...new Set([...state.planCollectionIds, id])] : state.planCollectionIds.filter(value => value !== id);
+      persist(); renderBuildPlans(); return;
+    }
     if (e.target.matches('[data-deck-source]')) {
       const id = e.target.dataset.deckSource, d = active();
       d.collectionIds = e.target.checked ? [...d.collectionIds, id] : d.collectionIds.filter(value => value !== id);
@@ -1147,7 +1719,7 @@ function bindActions() {
     if (!Number.isSafeInteger(n) || n < 0 || n > 9999) { e.target.value = editing().cards[id] || 0; return notify('Use a whole quantity from 0 to 9999.'); }
     updateOwnership(id, n);
   });
-  document.addEventListener('keydown', e => { if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !$('#modal').open) { e.preventDefault(); $('#search').focus(); } });
+  document.addEventListener('keydown', e => { if (['builder', 'collection'].includes(tab) && e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !$('#modal').open) { e.preventDefault(); $('#search').focus(); } });
   $$('.nav [data-tab]').forEach(b => b.onclick = () => setTab(b.dataset.tab));
   $('#home').onclick = e => { e.preventDefault(); setTab('builder'); };
   $('#deck-select').onchange = e => { state.activeDeck = e.target.value; persist(); renderDeck(); renderCatalog(); };
@@ -1171,7 +1743,7 @@ function bindActions() {
       const restored = validateBackup(JSON.parse(await file.text()), cards);
       modal('Restore this backup?', `<p>Replace the collection and saved decks on this device with <strong>${restored.collections.reduce((n, c) => n + copyTotal(c.cards), 0)} owned copies</strong> across <strong>${restored.collections.length} collections</strong> and <strong>${restored.decks.length} decks</strong> from ${esc(file.name)}. Download a backup of your current work first if you want to keep it.</p>`, '<button class="button ghost" data-close>Cancel</button><button class="button ghost" id="backup-before-restore">Backup current work</button><button class="button yellow" id="confirm-restore">Restore backup</button>');
       $('#backup-before-restore').onclick = () => $('#backup').click();
-      $('#confirm-restore').onclick = () => { state = { ...restored, dismissed: false }; persist(); updateCounts(); renderCatalog(); renderDeck(); if (tab === 'decks') renderSavedDecks(); $('#modal').close(); notify('Backup restored.'); };
+      $('#confirm-restore').onclick = () => { state = { ...restored, dismissed: false }; persist(); updateCounts(); renderCatalog(); renderDeck(); if (tab === 'decks') renderSavedDecks(); if (tab === 'plans') renderBuildPlans(); if (tab === 'regional') eventView.render(); $('#modal').close(); notify('Backup restored.'); };
     } catch (error) { modal('Could not restore backup', `<p>${esc(error.message)}</p><p>Your current collection and decks have been preserved.</p>`, '<button class="button yellow" data-close>Close</button>'); }
   };
   $('#modal').addEventListener('click', e => { if (e.target === $('#modal')) { const r = $('#modal').getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) $('#modal').close(); } });
@@ -1186,10 +1758,14 @@ async function init() {
     cards = catalog.cards; byId = new Map(cards.map(c => [c.id, c]));
     let existing;
     try { existing = localStorage.getItem(STORE); } catch { storageWarning = true; $('#save-state').textContent = 'STORAGE UNAVAILABLE — USE BACKUP'; }
-    const id = uuid(); state = { schemaVersion: 2, collections: [{ id: 'collection-default', name: 'My collection', cards: {} }], activeCollection: 'collection-default', decks: [{ id, name: 'Untitled deck', cards: {}, collectionIds: ['collection-default'], assignments: {} }], activeDeck: id, dismissed: false };
+    const id = uuid(); state = { schemaVersion: 2, collections: [{ id: 'collection-default', name: 'My collection', cards: {} }], activeCollection: 'collection-default', decks: [{ id, name: 'Untitled deck', cards: {}, collectionIds: ['collection-default'], assignments: {} }], activeDeck: id, planDeckIds: [id], planCollectionIds: ['collection-default'], planShareCards: true, dismissed: false };
     let loadError;
     if (existing) { try { const parsed = JSON.parse(existing); state = { ...validateBackup(parsed, cards), dismissed: Boolean(parsed.dismissed) }; if (parsed.schemaVersion === 1) { try { if (!localStorage.getItem(STORE + '-before-collections')) localStorage.setItem(STORE + '-before-collections', existing); } catch {} } } catch (e) { loadError = e; } }
     setupFilters(); setupCardPreview(); bindActions(); updateCounts(); renderCatalog(); renderDeck(); document.body.dataset.ready = 'true';
+    window.addEventListener('hashchange', () => {
+      if (location.hash.startsWith('#chicago') || tab === 'regional') setTab('regional', true);
+    });
+    if (location.hash.startsWith('#chicago')) setTab('regional', true);
     if (existing && !loadError) persist();
     $('#database-count').textContent = `${cards.length} cards · ${cards.reduce((n, c) => n + c.printings.length, 0)} printings`;
     $('#database-date').textContent = `Snapshot ${new Date(catalog.updatedAt).toLocaleDateString()}`;
